@@ -1,5 +1,5 @@
 // A small capture-the-flag for curious visitors. Four flags, each one a security habit:
-//   recon      an HTML comment in index.html (base64)
+//   recon      an HTML comment in town.html (base64)
 //   robots     robots.txt points at /staff-only, which the 404 page answers
 //   session    a JWT left in localStorage when the page loads: signed, not encrypted
 //   injection  any XSS / SQL / template payload typed into the town; it stays plain text

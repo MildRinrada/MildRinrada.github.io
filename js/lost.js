@@ -16,19 +16,21 @@ try {
 }
 const slug = path.replace(/\/+$/, '').split('/').pop().toLowerCase().replace(/\.html?$/, '');
 
-// Short links: /securesight opens that building, /th the Thai version, /cv the About me panel, and so on.
-// Anything a ?to= link carried (the company, the role, the language) comes along.
+// Short links: /securesight jumps to that project on the home page, /th opens it in Thai, /contact to the contact
+// section, /achievements into the 3D town, and so on. Anything a ?to= link carried (company, role, language) comes along.
 const ids = new Set(places.filter((p) => !p.hidden).map((p) => p.id));
-const HASH = { about: 'about', me: 'about', cv: 'about', resume: 'about', contact: 'next-lot', achievements: 'achievements', trophies: 'achievements' };
-const QUERY = { th: ['lang', 'th'], en: ['lang', 'en'], list: ['view', 'list'], projects: ['view', 'list'], work: ['view', 'list'], portfolio: ['view', 'list'] };
+const HASH = { about: 'top', me: 'top', cv: 'top', resume: 'top', contact: 'contact', list: 'work', projects: 'work', work: 'work', portfolio: 'work', experience: 'experience', skills: 'skills' };
+const TOWN = { achievements: 'achievements', trophies: 'achievements', '3d': '', town: '' };
+const QUERY = { th: ['lang', 'th'], en: ['lang', 'en'] };
 // Addresses scanners try on every site. There's nothing behind them here, so they get a friendly note.
 const HONEY = /^\/(\.env|\.git|wp-admin|wp-login\.php|wp-content|xmlrpc\.php|phpmyadmin|admin|administrator|login|backup|server-status|config\.php)(\/|$)/i;
 // robots.txt sends search engines away from here, which is how the CTF's second flag gets found
 const STAFF = /^\/staff-only(\/|$)/i;
 const STAFF_FLAG = 'FLAG{robots_txt_is_not_access_control}';
-const go = (q, hash = '') => location.replace(`/${q.toString() ? `?${q}` : ''}${hash ? `#${hash}` : ''}`);
+const go = (q, hash = '', page = '') => location.replace(`/${page}${q.toString() ? `?${q}` : ''}${hash ? `#${hash}` : ''}`);
 
 if (ids.has(slug) || HASH[slug]) go(params, ids.has(slug) ? slug : HASH[slug]);
+else if (slug in TOWN) go(params, TOWN[slug], 'town.html');
 else if (QUERY[slug]) {
   params.set(...QUERY[slug]);
   go(params);
@@ -57,12 +59,12 @@ function show(kind) {
     box.hidden = false;
   }
 
-  // keep the company, role and language on the way back into town
+  // keep the company, role and language on the way back
   const keep = new URLSearchParams();
   for (const k of ['to', 'role', 'lang']) if (params.get(k)) keep.set(k, params.get(k));
-  document.querySelector('[data-k="404.home"]').href = `/${keep.toString() ? `?${keep}` : ''}`;
-  keep.set('view', 'list');
-  document.querySelector('[data-k="404.list"]').href = `/?${keep}`;
+  const q = keep.toString() ? `?${keep}` : '';
+  document.querySelector('[data-k="404.home"]').href = `/${q}`;
+  document.querySelector('[data-k="404.list"]').href = `/${q}#work`;
 
   // finding this page is one of the town's achievements
   if (progress.unlock('lost')) {

@@ -104,7 +104,7 @@ export async function scanSite() {
     if (map) {
       const want = `'sha256-${await sha256(map)}'`;
       if (scripts.includes(want)) add('ok', 'The import map’s hash matches the policy', want);
-      else add('high', 'CSP blocks the import map', 'The import map changed but the hash in the policy didn’t, so three.js can’t load and the town falls back to the list view.', `Put ${want} in script-src in index.html.`);
+      else add('high', 'CSP blocks the import map', 'The import map changed but the hash in the policy didn’t, so three.js can’t load and the town falls back to the list view.', `Put ${want} in script-src in town.html.`);
     }
     if (directive('style-src').includes("'unsafe-inline'"))
       add('info', "style-src allows 'unsafe-inline'", 'The page sets colours through inline style attributes. Injected CSS can do far less than injected script, and scripts stay locked down.');

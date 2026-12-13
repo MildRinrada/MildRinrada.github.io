@@ -14,14 +14,36 @@
 export const site = {
   name: 'Rinrada',
   nickname: 'Mild',
+  // The name at the top of the CV (cv.html). Taken from the LinkedIn address: check the spelling.
+  fullName: 'Rinrada Laiad',
   role: 'Full-Stack Developer',
   github: 'https://github.com/MildRinrada',
   url: 'https://mildrinrada.github.io/', // printed on the CV as the interactive version
-  email: '', // TODO: public contact email. The email button stays hidden while this is empty.
-  linkedin: '', // TODO
-  // Put your PDF at assets/resume.pdf and set this to 'assets/resume.pdf'. While it's empty the Résumé button
-  // prints the CV instead, and the page doesn't ask for a file that isn't there (DevTools shows that as a red 404).
-  resume: '',
+  email: 'mildppgd@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/rinrada-laiad-375b95282/',
+  // The CV as a PDF, English only and one A4 page. It is printed from cv.html, which reads this file: after
+  // changing anything here, run  node tools/make-cv.mjs  to print it again. Empty = the buttons print the page instead.
+  resume: 'assets/resume.pdf',
+  // The projects on the CV, in order, each with its one-line `cv` text (below).
+  cvProjects: ['customer-service', 'dark-grill', 'happy-paws-clinic', 'securesight'],
+  // What only the CV shows. phone: printed first in the contact line when set, e.g. '08x-xxx-xxxx'. The CV PDF is
+  // public on the site, so the number would be too.
+  // The featured projects on the home page (index.html), in order, when the link names no role.
+  featured: ['customer-service', 'mrta-learning-center', 'dark-grill', 'happy-paws-clinic'],
+  cv: {
+    phone: '',
+    school: "King Mongkut's Institute of Technology Ladkrabang",
+    degree: 'Bachelor of Science, Computer Science, GPAX 3.56 / 4.00 (First Class Honors)',
+    technical: [
+      { label: 'Programming & Development', items: ['TypeScript', 'JavaScript', 'Python', 'Go', 'PHP', 'C#', 'SQL', 'HTML', 'CSS'] },
+      { label: 'Frameworks & Libraries', items: ['Next.js', 'React', 'NestJS', 'Django', 'FastAPI', 'Flask', 'ASP.NET Core', 'Angular', 'Gin', 'Tailwind CSS'] },
+      { label: 'Databases', items: ['PostgreSQL', 'MySQL', 'Redis'] },
+      { label: 'Tools & Platforms', items: ['Node.js', 'Docker', 'Nginx', 'Git', 'GitHub', 'n8n', 'OWASP ZAP'] },
+      { label: 'Design & Creative', items: ['Figma', 'Photoshop', 'Blender'] },
+    ],
+    soft: ['Responsibility', 'Open-mindedness', 'Logical Reasoning', 'Curiosity', 'Optimism', 'Divergent Thinking', 'Team Collaboration', 'Leadership Potential'],
+    languages: ['Thai (Native)', 'English (Intermediate)'],
+  },
 
   // Links sent with ?to=Company open on a one-card summary: why you fit the role, three projects, when and where
   // you can work, and the résumé and contact buttons. Empty fields stay hidden.
@@ -63,6 +85,18 @@ export const site = {
     ],
   },
 
+  // The two numbers in the corner of the home page's first screen (index.html): the first sits on the page, the
+  // second in the black box. Facts someone can check in the projects below. Thai labels: site.proof in data/town.th.js.
+  proof: [
+    { value: '~400', label: 'API routes across 29 backend modules' },
+    { value: '585', label: 'automated tests in Customer Service' },
+  ],
+  // The tall photo in the middle of the home page's first screen, behind which DEVELOPER is set large.
+  // heroCutout, the same photo with its background removed (transparent WebP, cropped at the knees and faded out),
+  // stands in front of the word with no frame. Set heroCutout to null to go back to heroPhoto in an arched frame.
+  heroPhoto: { src: 'assets/profile/hero.jpg', small: 'assets/profile/hero-sm.jpg', width: 1029, height: 1591 },
+  heroCutout: { src: 'assets/profile/hero-cutout.webp', width: 827, height: 903 },
+
   // The ?to= card: three points and three projects for each role in the link (&role=frontend, backend, fullstack,
   // security or ai; fullstack when there's none). No company is named anywhere, so the source says nothing about
   // where you've applied. Thai points: site.pitch in data/town.th.js.
@@ -73,7 +107,7 @@ export const site = {
         'Builds large systems and keeps them tested: 585 tests in Customer Service, 766 in Happy Paws.',
         'Full-Stack Developer at Bookdose since July 2025, working with stakeholders on web apps for government agencies.',
       ],
-      picks: ['customer-service', 'happy-paws-clinic', 'kawaiibake'],
+      picks: ['customer-service', 'dark-grill', 'happy-paws-clinic'],
     },
     backend: {
       points: [
@@ -125,6 +159,10 @@ export const LAYER_LABELS = {
 const gallery = (id, count) => ({
   images: Array.from({ length: count }, (_, i) => ({ src: `assets/projects/${id}/${String(i + 1).padStart(2, '0')}.png` })),
 });
+// shots('happy-paws-clinic', [{ en, th }, …]) → 01.webp, 02.webp, … in assets/projects/happy-paws-clinic/, one caption each.
+const shots = (id, captions) => ({
+  images: captions.map((caption, i) => ({ src: `assets/projects/${id}/${String(i + 1).padStart(2, '0')}.webp`, caption })),
+});
 
 // The one-minute tour ("Tour the town" button): the buildings in the order the camera visits them,
 // roughly in the order the work happened. Reorder freely; ids that are hidden or missing are skipped.
@@ -142,6 +180,7 @@ export const tour = [
   'fictionthai',
   'happy-paws-clinic',
   'customer-service',
+  'dark-grill',
   'bookdose',
   'next-lot',
 ];
@@ -155,6 +194,7 @@ export const places = [
     title: 'KMITL',
     tagline: 'B.Sc. Computer Science, First Class Honors',
     period: 'Aug 2020 – May 2024',
+    location: 'Bangkok', // on the CV
     status: null,
     at: { pos: [-5.4, -1.35] },
     model: { file: 'commercial/building-n.glb', scale: 0.72 },
@@ -214,6 +254,7 @@ export const places = [
     title: 'Bookdose Customer Service',
     short: 'Customer Service', // the pin label in town
     tagline: 'Customer service platform for many organisations',
+    cv: 'A multi-tenant customer service platform with a database per organisation: web chat, LINE, email, Facebook and Instagram in one inbox, SLAs, a knowledge base and AI reply drafts. About 400 API routes and 585 automated tests.',
     category: 'Full-stack project',
     status: null,
     at: { pos: [-1.8, -1.3] },
@@ -246,8 +287,19 @@ export const places = [
     links: { live: '', repo: '' },
     // The demo video plays first. Overwrite demo.mp4 with your own video and keep the name.
     // Pictures stay as they are: 01.png is still the cover in the list view and the CV.
+    // Captured from a local run with demo data only (made-up organisation, staff and customers).
     media: {
-      images: [{ src: 'assets/projects/customer-service/demo.mp4', type: 'video' }, ...gallery('customer-service', 4).images],
+      images: [
+        ...shots('customer-service', [
+          { en: 'Unified inbox for every channel', th: 'กล่องข้อความรวมทุกช่องทาง' },
+          { en: 'Case detail with live SLA tracking', th: 'รายละเอียดเคสพร้อมติดตาม SLA' },
+          { en: 'Team dashboard and SLA watch', th: 'แดชบอร์ดภาพรวมงานและ SLA' },
+          { en: 'AI reply draft from the knowledge base', th: 'AI ช่วยร่างคำตอบจากคลังความรู้' },
+          { en: 'Service report by channel', th: 'รายงานประสิทธิภาพแยกตามช่องทาง' },
+          { en: 'Knowledge base', th: 'คลังความรู้' },
+        ]).images,
+        { src: 'assets/projects/customer-service/demo.mp4', type: 'video' },
+      ],
     },
   },
   {
@@ -259,6 +311,8 @@ export const places = [
     tagline: 'Full-Stack Developer',
     period: 'Jul 2025 – Present',
     workMode: 'Hybrid',
+    location: 'Pak Kret, Nonthaburi', // on the CV
+    cvStack: ['PHP', 'Python', 'Next.js', 'NestJS', 'Docker', 'n8n', 'OWASP ZAP'], // after the role on the CV
     status: 'live', // a workplace in daily use, so its windows light up at night
     glow: 0.45, // the tower is mostly glass, so keep the night glow soft
     at: { pos: [0, -1.35] },
@@ -285,6 +339,7 @@ export const places = [
     icon: 'shield_checkmark',
     title: 'SecureSight',
     tagline: 'Web security scanning & risk management',
+    cv: 'A passive web security scanner: 50 checks in 9 modules, with findings ranked by CVSS 3.1 score and likelihood rather than listed, role-based access, two-factor sign-in and reports in four formats.',
     category: 'Full-stack project',
     status: null,
     at: { pos: [1.8, -1.3] },
@@ -314,7 +369,14 @@ export const places = [
         'Ranked results from 50 checks in 9 modules, with one catalogue that keeps hardening advice from being reported as a vulnerability. The traffic stays polite: evenly paced requests instead of bursts, robots.txt respected, GET only, and every module reads one shared crawl. Next: scans run in a single process and lose their progress on a restart, so they belong in a job queue.',
     },
     links: { live: '', repo: 'https://github.com/MildRinrada/SecureSight' },
-    media: gallery('securesight', 3),
+    // Captured from a local run: demo users, and scans of test sites on 127.0.0.1 only.
+    media: shots('securesight', [
+      { en: 'Security overview', th: 'แดชบอร์ดภาพรวมความปลอดภัย' },
+      { en: 'Findings ranked by severity and CVSS', th: 'ช่องโหว่เรียงตามความรุนแรงและคะแนน CVSS' },
+      { en: 'Finding detail: why it is rated High', th: 'รายละเอียดช่องโหว่และเหตุผลของระดับความรุนแรง' },
+      { en: 'Scan result and report export', th: 'ผลการสแกนและส่งออกรายงาน 4 รูปแบบ' },
+      { en: 'Users and roles', th: 'จัดการผู้ใช้และสิทธิ์ตามบทบาท' },
+    ]),
   },
   {
     id: 'next-lot',
@@ -351,7 +413,14 @@ export const places = [
       { kind: 'data', items: ['MySQL / MariaDB'] },
     ],
     links: { live: '', repo: 'https://github.com/MildRinrada/Web-Application-For-Laptops-Recommendation' },
-    media: gallery('laptop-recommendation', 3),
+    // From the repo's docs/images (1.png–5.png).
+    media: shots('laptop-recommendation', [
+      { en: 'Home page', th: 'หน้าแรก' },
+      { en: 'Laptop catalogue', th: 'รายการแล็ปท็อป' },
+      { en: 'Laptop details', th: 'รายละเอียดแล็ปท็อป' },
+      { en: 'Recommendation', th: 'ผลการแนะนำ' },
+      { en: 'Side-by-side comparison', th: 'เปรียบเทียบรุ่น' },
+    ]),
   },
 
   // ---------------- row 2, between Main Street and Park Street ----------------
@@ -376,7 +445,13 @@ export const places = [
       { kind: 'backend', items: ['PHP'] },
     ],
     links: { live: 'https://elib.nk.ac.th/' },
-    media: gallery('nk-digital-library', 3),
+    // Captured from elib.nk.ac.th at 1440x900.
+    media: shots('nk-digital-library', [
+      { en: 'Home page', th: 'หน้าแรก' },
+      { en: 'Book catalogue', th: 'หนังสือทั้งหมด' },
+      { en: 'News and articles', th: 'ข่าวสารและบทความ' },
+      { en: 'Board games', th: 'บอร์ดเกม' },
+    ]),
   },
   {
     id: 'thai-breastfeeding-center',
@@ -398,8 +473,14 @@ export const places = [
       { kind: 'frontend', items: ['HTML', 'CSS', 'Bootstrap'] },
       { kind: 'backend', items: ['PHP'] },
     ],
-    links: { live: 'https://thaibf.belib.app/' },
-    media: gallery('thai-breastfeeding-center', 3),
+    links: { live: 'https://content.thaibf.com/' },
+    // Captured from content.thaibf.com at 1440x900.
+    media: shots('thai-breastfeeding-center', [
+      { en: 'Home page', th: 'หน้าแรก' },
+      { en: 'Learning resources', th: 'สื่อการเรียนรู้' },
+      { en: 'Articles by age', th: 'บทความแบ่งตามช่วงวัย' },
+      { en: 'Breastfeeding clinics near you', th: 'ค้นหาคลินิกนมแม่' },
+    ]),
   },
   {
     id: 'kawaiibake',
@@ -441,6 +522,7 @@ export const places = [
     title: 'Happy Paws Clinic',
     short: 'Happy Paws',
     tagline: 'Veterinary clinic system, demo version',
+    cv: 'A veterinary clinic system with online booking, a live queue board and a pet register. A PostgreSQL exclusion constraint and Idempotency-Keys prevent double bookings, backed by 364 unit and 402 integration tests.',
     category: 'Full-stack project (demo)',
     // Written from the demo repo (C:\Portfolio Project\Happy Paws Clinic copy): the part of the system shown
     // to people, not the product being sold, so no build progress is shown.
@@ -471,8 +553,14 @@ export const places = [
       result:
         'A test fires four bookings at one slot at once against a real PostgreSQL, and only one succeeds. What I’d change: the live queue board keeps its listeners in one server’s memory, so running more than one server needs a shared message backplane first.',
     },
-    links: { live: '', repo: 'https://github.com/MildRinrada/Happy-Paws-Clinic-Demo' },
-    media: gallery('happy-paws-clinic', 3),
+    links: { live: 'https://clinic-web-demo-seven.vercel.app/', repo: 'https://github.com/MildRinrada/Happy-Paws-Clinic-Demo' },
+    // From the Dev Portal's captures (C:\My Project\Rinrada-Dev-Portal\assets\shots\paws-*.webp).
+    media: shots('happy-paws-clinic', [
+      { en: 'Home page', th: 'หน้าแรกของคลินิก' },
+      { en: 'Online booking', th: 'จองนัดออนไลน์' },
+      { en: 'Appointment calendar', th: 'ปฏิทินนัดหมาย' },
+      { en: 'Live queue board', th: 'จอคิวแบบ realtime' },
+    ]),
   },
   {
     // The project README spells it "MeowBark AI". Pick one spelling and use it everywhere.
@@ -608,5 +696,78 @@ export const places = [
       design: 'https://embed.figma.com/design/UFuH2B4y2ronYcEJdoSWWO?node-id=0-1&embed-host=share',
     },
     media: gallery('mildtutor', 4),
+  },
+  {
+    // Work project at Bookdose. Not in the 3D town (no `at`): it shows on the home page only.
+    // Written from a quick look at C:\XAMPP-8.5 (seven Laravel apps: composer.json, models, routes, git log).
+    id: 'mrta-learning-center',
+    kind: 'project',
+    icon: 'library',
+    title: 'MRTA Learning Center',
+    short: 'MRTA Learning Center',
+    tagline: 'Seven Laravel apps behind one sign-in',
+    category: 'Work project at Bookdose',
+    status: 'building',
+    statusNote: 'On staging',
+    summary:
+      'A learning centre platform for the MRTA, built at Bookdose. Seven Laravel 13 applications share one sign-in: a portal, e-learning, an e-library, room and event booking, a knowledge centre, news and events, and the central authentication service. I work across all of them as a full-stack PHP developer, from migrations and APIs to the Blade, Tailwind and Alpine.js screens.',
+    highlights: [
+      'One sign-in for all seven apps: single sign-on with JWT and Sanctum tokens, social login, and two-factor authentication with recovery codes.',
+      'E-learning with courses, chapters, assignments, scoring and grading, PDF certificates and chat.',
+      'Booking for rooms and events, with rounds, closed dates, documents and QR codes.',
+      'Role-based permissions, Excel import and export, PDF reports and PDPA cookie consent across the apps.',
+      'A threat monitor: each IP builds a risk score from security events, with hidden honeypot links to catch scanners, and it blocks only on the accumulated score, never on one event.',
+      'About 860 of my commits across the seven repositories since March 2026.',
+    ],
+    layers: [
+      { kind: 'frontend', items: ['Blade', 'Tailwind CSS', 'Alpine.js', 'Vite'] },
+      { kind: 'backend', items: ['PHP 8.3', 'Laravel 13', 'Laravel Sanctum', 'JWT', 'Laravel Reverb'] },
+      { kind: 'data', items: ['MySQL'] },
+    ],
+    links: {},
+    media: { images: [] },
+  },
+  {
+    // Written from https://github.com/MildRinrada/Dark-Grill-Web-Demo (README) and the Dev Portal page.
+    // Screenshots from C:\My Project\Rinrada-Dev-Portal\assets\shots (grill-home, -build, -kitchen, -admin).
+    id: 'dark-grill',
+    kind: 'project',
+    icon: 'building_store',
+    title: 'Dark Grill',
+    tagline: 'Restaurant ordering system, from the table to the kitchen',
+    cv: 'An ordering system for a multi-branch restaurant: web, table QR, kiosk and LINE orders on one kitchen display, with stock deducted by recipe and PromptPay or cash payments.',
+    category: 'Full-stack project (demo)',
+    status: 'live',
+    statusNote: 'The public demo runs on Vercel',
+    at: { pos: [2.35, 4.12] },
+    model: { file: 'commercial/building-j.glb', scale: 0.95 },
+    summary:
+      'An ordering system for a burger restaurant with several branches. Orders come in from the website, QR codes at the table, a self-order kiosk and LINE, and all of them land on one kitchen screen. Menu items switch themselves off when an ingredient in their recipe runs out. The public demo runs the whole thing in the browser, customer side and back office alike.',
+    highlights: [
+      'Customers: menu, build-your-own burger with live price and calories, community recipes, cart, PromptPay or cash, delivery, pickup or dine-in, order again, group orders, Crowns rewards and reviews.',
+      'Back office: sales overview, orders (take cash, refund, move status), menu and sold-out switches, stock and recipes, menu analysis, promotions, reviews and staff.',
+      'Restaurant screens: a kitchen display (KDS) that moves orders from new to ready, a kiosk, and a QR page for each table.',
+      'Stock is deducted by recipe on every order, and a dish is taken off the menu once an ingredient runs out.',
+      'The demo is a static export of the real Next.js frontend: every API endpoint it calls is simulated in the browser from data recorded off the real API, with the same pricing, discount codes, Happy Hour and buy-2-get-1 rules, PromptPay QR and Thai order parser.',
+      'Realtime without a server: the Socket.IO rooms become an in-browser event bus over BroadcastChannel, so a customer tab and the kitchen screen update each other live.',
+    ],
+    layers: [
+      { kind: 'frontend', items: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4'] },
+      { kind: 'backend', items: ['Socket.IO (realtime)', 'Simulated API in the browser (demo)'] },
+      { kind: 'infra', items: ['Static export', 'Vercel', 'BroadcastChannel'] },
+      { kind: 'data', items: ['Recorded API data', 'localStorage (demo)'] },
+    ],
+    links: { live: 'https://dark-grill-web-demo.vercel.app/' }, // no code link on purpose
+    media: {
+      images: ['01', '02', '03', '04'].map((n, i) => ({
+        src: `assets/projects/dark-grill/${n}.webp`,
+        caption: [
+          { en: 'Home page', th: 'หน้าแรกของร้าน' },
+          { en: 'Build your own burger', th: 'แต่งเบอร์เกอร์เอง' },
+          { en: 'Kitchen display', th: 'จอครัว' },
+          { en: 'Back-office overview', th: 'ภาพรวมหลังร้าน' },
+        ][i],
+      })),
+    },
   },
 ];

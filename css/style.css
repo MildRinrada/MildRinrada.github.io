@@ -315,14 +315,11 @@ body.is-cloudy .sky-rain {
 }
 
 .m-place {
-  display: inline-grid;
-  width: 18px;
-  height: 18px;
-}
-
-.m-place .ic {
-  width: 100%;
-  height: 100%;
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-weight: 600;
 }
 
 .eyebrow {
@@ -2479,7 +2476,8 @@ body.no-3d .hint {
 
 .m-places {
   display: inline-flex;
-  gap: 1px;
+  flex-wrap: wrap;
+  gap: 4px;
   font-size: 12px;
 }
 
@@ -3267,4 +3265,42 @@ body.is-touring .hud-bottom {
     animation: none !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ---------- no colour icons in the interface ----------
+   The pastel icon bubbles read as emoji. Labels, cards, the tour, the matcher, toasts and the weather chip carry
+   text only; a place's status (live, in development) stays as a small dot. The 3D buildings are untouched. */
+.p-icon,
+.card-icon,
+.m-best-icon,
+.tour-icon,
+.toast-icon,
+.ach-icon,
+.wx-icon,
+.fit-pick .ic,
+.intro-fest img {
+  display: none !important;
+}
+
+.pin-icon {
+  width: 10px !important;
+  height: 10px !important;
+  margin-left: 6px;
+  border-radius: 50%;
+  background: var(--ink-2);
+  box-shadow: none;
+}
+
+.pin-icon .ic,
+.pin-live .pin-icon::after,
+.pin-building .pin-icon::after {
+  display: none;
+}
+
+.pin-live .pin-icon {
+  background: #5fae54;
+}
+
+.pin-building .pin-icon {
+  background: #eaa66a;
 }

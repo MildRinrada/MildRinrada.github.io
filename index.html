@@ -4,234 +4,73 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!--
-    Security policy (GitHub Pages can't send headers, so these are meta tags).
-    Only the sources listed below may run code or load files. Adding an outside service later (a CDN, an API)?
-    Add its domain to the matching line. Editing the import map further down? Its sha256 changes too:
-    type scan in the terminal and it prints the new value.
+    Security policy (GitHub Pages can't send headers, so it's a meta tag). This page has no inline scripts,
+    so there are no hashes to keep up to date. The 3D town (town.html) has its own, wider policy.
   -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7HAzeTQbdi4IbDPYbn9oaMmg288/HD1abs7r9XD3R8s=' https://cdn.jsdelivr.net https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.goatcounter.com; connect-src 'self' https://api.open-meteo.com https://api.emailjs.com https://*.goatcounter.com; worker-src 'self' blob: https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.goatcounter.com; media-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>MildRinrada Town | Rinrada, Full-Stack Developer</title>
-  <meta name="description" content="Rinrada (Mild), Full-Stack Developer. A small 3D town where every building is a system I designed and built, from the storefront down to the database.">
-  <meta property="og:title" content="MildRinrada Town | Rinrada, Full-Stack Developer">
-  <meta property="og:description" content="Every building in this town is a system I designed and built.">
-  <meta name="theme-color" content="#c3d7e9">
+  <title>Rinrada (Mild) | Full-Stack Developer</title>
+  <meta name="description" content="Rinrada (Mild), Full-Stack Developer at Bookdose. Web apps end to end: Next.js and React, APIs in Python, Go, C# and Node.js, PostgreSQL. B.Sc. Computer Science, First Class Honors, KMITL.">
+  <link rel="canonical" href="https://mildrinrada.github.io/">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Rinrada (Mild) | Full-Stack Developer">
+  <meta property="og:description" content="Web apps end to end, from the storefront down to the database. Selected work, experience and résumé.">
+  <meta property="og:url" content="https://mildrinrada.github.io/">
+  <meta property="og:image" content="https://mildrinrada.github.io/assets/profile/hero.jpg">
+  <meta name="theme-color" content="#f2f1ee">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%23ff8a6b%27/%3E%3Cstop offset=%271%27 stop-color=%27%23ff5277%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2732%27 fill=%27url(%23g)%27/%3E%3Ctext x=%2732%27 y=%2741%27 font-family=%27Arial,sans-serif%27 font-weight=%27700%27 font-size=%2726%27 text-anchor=%27middle%27 fill=%27white%27%3EMR%3C/text%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/print.css" media="print">
-
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-      }
-    }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="modulepreload" href="js/home.js">
 </head>
 <body>
-  <!--
-    Hello, recon. Reading the source is step one of every pentest.
-    Flag 1 of 4 for the town's capture the flag (base64): RkxBR3tyZWNvbl9zdGFydHNfd2l0aF92aWV3X3NvdXJjZX0=
-    Hand it in from the terminal (press the backtick key): submit FLAG{...}
-  -->
-  <div class="sky sky-day" aria-hidden="true"></div>
-  <div class="sky sky-night" aria-hidden="true"></div>
-  <div class="sky sky-rain" aria-hidden="true"></div>
-  <div class="sky sky-blueprint" aria-hidden="true"></div>
-  <div class="scan" aria-hidden="true"></div>
-  <div class="flash" aria-hidden="true"></div>
+  <!-- Everything below the header is drawn by js/home.js from data/town.js, the same file the 3D town reads. -->
+  <a class="skip" href="#main" data-i18n="home.skip">Skip to content</a>
 
-  <main id="stage" class="stage" aria-label="3D town. Use the building buttons or the list view to explore projects."></main>
+  <!-- No header bar: the first screen carries the name and the actions. Once it scrolls away, this pill floats in. -->
+  <nav class="pill" aria-label="Sections" data-i18n-aria="home.nav.label">
+    <a class="pill-mark" href="#top">Rinrada</a>
+    <a class="pill-link" href="#work" data-i18n="home.nav.work">Work</a>
+    <a class="pill-link" href="#experience" data-i18n="home.nav.experience">Experience</a>
+    <a class="pill-link" href="#skills" data-i18n="home.nav.skills">Skills</a>
+    <a class="pill-link" href="#contact" data-i18n="home.nav.contact">Contact</a>
+    <span class="pill-cv"></span>
+  </nav>
 
-  <header class="hud-top">
-    <button class="brand" type="button" aria-label="MildRinrada Town. Open About me" data-i18n-aria="brand.label">
-      <span class="brand-mark" aria-hidden="true">MR</span>
-      <span class="brand-text">
-        <strong>MildRinrada Town</strong>
-        <small data-i18n="brand.small">Rinrada, Full-Stack Developer</small>
-      </span>
-    </button>
+  <main id="main" tabindex="-1">
+    <noscript>
+      <section class="wrap noscript">
+        <h1>Rinrada (Mild), Full-Stack Developer</h1>
+        <p>Full-Stack Developer at Bookdose since July 2025. B.Sc. Computer Science, First Class Honors, KMITL.</p>
+        <p><a href="mailto:mildppgd@gmail.com">mildppgd@gmail.com</a> | <a href="https://www.linkedin.com/in/rinrada-laiad-375b95282/">LinkedIn</a> | <a href="https://github.com/MildRinrada">GitHub</a></p>
+      </section>
+    </noscript>
+  </main>
 
-    <nav class="controls" aria-label="View controls">
-      <button id="btn-tour" class="ctl ctl-tour" type="button" aria-controls="tour">
-        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
-        <span class="ctl-label" data-i18n="tour.button">Tour the town</span>
-      </button>
-      <button id="btn-time" class="ctl" type="button" aria-pressed="false">
-        <svg class="i i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
-        <svg class="i i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
-        <span class="ctl-label" data-i18n="nav.night">Night</span>
-      </button>
-      <button id="btn-blueprint" class="ctl" type="button" aria-pressed="false">
-        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9M15 9v12"/></svg>
-        <span class="ctl-label" data-i18n="nav.blueprint">Blueprint</span>
-      </button>
-      <button id="btn-list" class="ctl" type="button" aria-haspopup="dialog">
-        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
-        <span class="ctl-label" data-i18n="nav.list">List view</span>
-      </button>
-      <button id="btn-match" class="ctl" type="button" aria-haspopup="dialog" aria-controls="matcher">
-        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.6"/></svg>
-        <span class="ctl-label" data-i18n="nav.match">Match a job</span>
-      </button>
-      <button id="btn-lang" class="ctl ctl-lang" type="button" lang="th" aria-label="เปลี่ยนเป็นภาษาไทย" data-i18n-aria="nav.langLabel">
-        <span data-i18n="nav.lang">ไทย</span>
-      </button>
-      <button id="btn-resume" class="ctl ctl-accent" type="button">
-        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-        <span class="ctl-label" data-i18n="nav.resume">Résumé</span>
-      </button>
-    </nav>
-  </header>
+  <footer class="foot">
+    <div class="wrap foot-inner"></div>
+  </footer>
 
-  <div class="hud-bottom">
-    <p class="hint"><span class="hint-desktop" data-i18n="hint.desktop">Drag to orbit, scroll to zoom, click a building</span><span class="hint-touch" data-i18n="hint.touch">Drag to orbit, pinch to zoom, tap a building</span></p>
-    <p class="legend legend-night" data-i18n="legend.night">Lit windows = running in production</p>
-    <p class="legend legend-blueprint">
-      <span class="key key-frontend" data-i18n="layer.frontend">Frontend</span>
-      <span class="key key-backend" data-i18n="layer.backend">Backend</span>
-      <span class="key key-infra" data-i18n="layer.infra">Infra &amp; tools</span>
-      <span class="key key-data" data-i18n="layer.data">Database</span>
-    </p>
-    <p class="legend legend-blueprint-hint" data-i18n="legend.hover">Hover a building to read its floors</p>
-    <button id="match-chip" class="match-chip" type="button" hidden>
-      <span class="match-chip-text"></span>
-      <span class="match-chip-x" aria-hidden="true">×</span>
-    </button>
-    <button id="btn-tour-m" class="tour-chip" type="button" aria-controls="tour">
-      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
-      <span data-i18n="tour.button">Tour the town</span>
-    </button>
-    <button id="weather" class="weather" type="button">
-      <span class="wx-icon" aria-hidden="true"></span>
-      <span class="wx-text">Bangkok</span>
-      <span class="wx-live">LIVE</span>
-    </button>
-    <a class="credit" href="https://kenney.nl" target="_blank" rel="noopener" data-i18n="credit">3D models by Kenney (CC0)</a>
-    <button id="btn-awards" class="award-toggle" type="button" aria-controls="panel">
-      <img src="assets/icons/trophy.svg" alt="" width="18" height="18">
-      <span class="award-count">0/10</span>
-    </button>
-    <button id="btn-terminal" class="term-toggle" type="button" aria-expanded="false" aria-controls="terminal" title="Terminal (press `)">&gt;_</button>
-  </div>
-
-  <aside id="panel" class="panel" aria-labelledby="panel-title" inert>
-    <button class="panel-close" type="button" aria-label="Close details" data-i18n-aria="panel.close">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-    <div class="panel-body"></div>
-  </aside>
-
-  <section id="list" class="list" role="dialog" aria-modal="true" aria-labelledby="list-title" inert>
-    <div class="list-inner">
-      <header class="list-head">
-        <div>
-          <p class="eyebrow">Rinrada (Mild), Full-Stack Developer</p>
-          <h2 id="list-title" data-i18n="list.title">Everything in town</h2>
-        </div>
-        <button class="list-close ctl" type="button">
-          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-          <span class="ctl-label" data-i18n="list.back">Back to town</span>
-        </button>
-      </header>
-      <p class="list-note" hidden></p>
-      <div class="list-body"></div>
+  <dialog id="viewer" class="viewer">
+    <div class="viewer-bar">
+      <p class="viewer-title"></p>
+      <span class="viewer-count"></span>
+      <button class="viewer-btn viewer-close" type="button" aria-label="Close image" data-i18n-aria="lb.close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
     </div>
-  </section>
-
-  <div id="intro" class="intro" inert>
-    <div class="intro-card" role="dialog" aria-labelledby="intro-title">
-      <div class="intro-who"><p class="eyebrow intro-eyebrow" data-i18n="intro.eyebrow">MildRinrada Town</p></div>
-      <h1 id="intro-title">Welcome to my town</h1>
-      <p class="intro-sub">Rinrada (Mild), Full-Stack Developer</p>
-      <p class="intro-body">Every building here is a system I designed and built. Click one to step inside, or switch on <b>Blueprint</b> to see the stack under every roof: frontend on top, database in the basement.</p>
-      <div class="intro-actions">
-        <button class="btn btn-primary" type="button" data-intro="explore" data-i18n="intro.explore">Explore the town</button>
-        <button class="btn btn-ghost intro-tour" type="button" data-intro="tour" data-i18n="intro.tour">Show me around (1 minute)</button>
-        <button class="btn btn-ghost" type="button" data-intro="list" data-i18n="intro.list">Just show me the list</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" inert>
-    <button class="lb-btn lb-close" type="button" aria-label="Close image" data-i18n-aria="lb.close">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-    <button class="lb-btn lb-prev" type="button" aria-label="Previous image" data-i18n-aria="lb.prev">
+    <figure class="viewer-stage"></figure>
+    <button class="viewer-btn viewer-prev" type="button" aria-label="Previous image" data-i18n-aria="lb.prev">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
     </button>
-    <figure class="lb-figure"></figure>
-    <button class="lb-btn lb-next" type="button" aria-label="Next image" data-i18n-aria="lb.next">
+    <button class="viewer-btn viewer-next" type="button" aria-label="Next image" data-i18n-aria="lb.next">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
     </button>
-  </div>
+  </dialog>
 
-  <aside id="matcher" class="matcher" aria-labelledby="matcher-title" inert>
-    <header class="matcher-head">
-      <h2 id="matcher-title" data-i18n="match.title">How well do I fit your role?</h2>
-      <button class="panel-close matcher-close" type="button" aria-label="Close" data-i18n-aria="match.close">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-    </header>
-    <p class="matcher-desc" data-i18n="match.desc"></p>
-    <form class="matcher-form">
-      <label class="sr-only" for="jd" data-i18n="match.placeholder">Paste the job description here…</label>
-      <textarea id="jd" class="matcher-input" rows="7" spellcheck="false"></textarea>
-      <div class="matcher-actions">
-        <button class="btn btn-primary" type="submit" data-i18n="match.run">Match</button>
-        <button class="btn btn-ghost" type="button" data-match="sample" data-i18n="match.sample">Try a sample</button>
-        <button class="btn btn-ghost" type="button" data-match="clear" data-i18n="match.clear">Clear</button>
-      </div>
-    </form>
-    <div class="matcher-results" aria-live="polite"></div>
-  </aside>
-
-  <section id="cv" class="cv" aria-hidden="true"></section>
-
-  <section id="tour" class="tour" aria-label="Guided tour" aria-live="polite" inert></section>
-
-  <section id="terminal" class="terminal" aria-label="Terminal" inert>
-    <header class="term-bar">
-      <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span class="term-title">visitor — mildrinrada-town</span>
-      <button class="term-close" type="button" aria-label="Close terminal">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-    </header>
-    <div class="term-body">
-      <div class="term-out" role="log" aria-live="polite"></div>
-      <form class="term-form" autocomplete="off">
-        <label class="term-prompt" for="term-input">visitor:~$</label>
-        <input id="term-input" class="term-input" type="text" spellcheck="false" autocapitalize="off" enterkeyhint="send">
-      </form>
-    </div>
-  </section>
-
-  <div id="loader" class="loader" role="status" aria-live="polite">
-    <div class="loader-card">
-      <div class="loader-icons" aria-hidden="true">
-        <img src="assets/icons/building_store.svg" alt="">
-        <img src="assets/icons/book_open.svg" alt="">
-        <img src="assets/icons/shield_checkmark.svg" alt="">
-        <img src="assets/icons/headphones.svg" alt="">
-      </div>
-      <div class="loader-bar"><span></span></div>
-      <p><span data-i18n="loading">Building the town…</span> <span class="loader-pct">0%</span></p>
-    </div>
-  </div>
-
-  <noscript>
-    <div class="noscript">
-      <h1>Rinrada (Mild), Full-Stack Developer</h1>
-      <p>This portfolio is a 3D town and needs JavaScript. My code lives at <a href="https://github.com/MildRinrada">github.com/MildRinrada</a>.</p>
-    </div>
-  </noscript>
-
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/home.js"></script>
 </body>
 </html>

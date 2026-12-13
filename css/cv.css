@@ -1,0 +1,312 @@
+/* The CV (cv.html): one A4 sheet in English. On screen it sits on a grey desk with a toolbar; in print it is the page.
+   League Spartan for the name and the section heads, Carlito (Calibri's metrics) for the text. */
+
+:root {
+  --head: 'League Spartan', 'Segoe UI', sans-serif;
+  --font: 'Carlito', 'Calibri', 'Segoe UI', sans-serif;
+  --ink: #111;
+  --ink-2: #636363;
+  --rule: #6b6b6b;
+  color-scheme: light;
+}
+
+@page {
+  size: A4;
+  margin: 12mm 16mm 10mm;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: #d9d8d4;
+  color: var(--ink);
+  font: 400 10.4pt/1.32 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- toolbar (screen only) ---------- */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px clamp(12px, 3vw, 28px);
+  background: #111;
+}
+
+.bar-gap {
+  flex: 1;
+}
+
+.bar-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border-radius: 4px;
+  background: transparent;
+  color: #fff;
+  font: 700 13px/1 var(--head);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.18s ease, transform 0.15s ease;
+}
+
+.bar-btn:hover {
+  border-color: #fff;
+  transform: translateY(-1px);
+}
+
+.bar-btn:active {
+  transform: translateY(1px);
+}
+
+.bar-solid {
+  border-color: #fff;
+  background: #fff;
+  color: #111;
+}
+
+.bar-btn[hidden] {
+  display: none;
+}
+
+.bar-btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+/* ---------- the sheet ---------- */
+.sheet {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 28px auto 56px;
+  padding: 12mm 16mm 10mm;
+  background: #fff;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18);
+}
+
+.cv-head {
+  text-align: center;
+}
+
+.cv-head h1 {
+  color: #2b2b2b;
+  font: 800 30pt/1 var(--head);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.cv-role {
+  margin-top: 1mm;
+  color: #2b2b2b;
+  font: 300 16pt/1.2 var(--head);
+}
+
+.cv-contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1mm 0;
+  margin-top: 2.6mm;
+  padding: 0;
+  list-style: none;
+  color: #4a4a4a;
+  font: 400 10pt/1.3 var(--head);
+}
+
+.cv-contact li {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.6mm;
+}
+
+.cv-contact li:not(:last-child)::after {
+  content: '';
+  width: 0.8pt;
+  height: 4.6mm;
+  margin: 0 3.4mm 0 1.8mm;
+  background: #777;
+}
+
+.cv-icon {
+  display: inline-flex;
+  color: #1a1a1a;
+}
+
+.cv-icon svg {
+  width: 3.6mm;
+  height: 3.6mm;
+  fill: currentColor;
+}
+
+.cv-icon svg[fill='none'] {
+  fill: none;
+}
+
+a.u {
+  text-decoration: underline;
+  text-decoration-thickness: 0.6pt;
+  text-underline-offset: 0.6mm;
+}
+
+.cv a:hover {
+  color: #000;
+  text-decoration: underline;
+}
+
+/* ---------- sections ---------- */
+.cv-section {
+  margin-top: 3.8mm;
+}
+
+.cv-section h2 {
+  margin-bottom: 1.8mm;
+  padding-bottom: 0.6mm;
+  border-bottom: 1.4pt solid var(--rule);
+  color: #5e5e5e;
+  font: 700 14pt/1.1 var(--head);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cv-item + .cv-item {
+  margin-top: 2.2mm;
+}
+
+.cv-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5mm;
+}
+
+.cv-line h3 {
+  font-size: 11.5pt;
+  font-weight: 700;
+}
+
+.cv-sub {
+  font-style: italic;
+}
+
+.cv-side {
+  flex: none;
+  color: var(--ink-2);
+  font-size: 10pt;
+  white-space: nowrap;
+}
+
+.cv-sep {
+  margin: 0 1.6mm;
+  color: #aaa;
+}
+
+.cv-text {
+  margin-top: 0.4mm;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.cv-bullets {
+  margin-top: 0.6mm;
+  padding-left: 5mm;
+}
+
+.cv-bullets li {
+  padding-left: 0.6mm;
+}
+
+.cv-bullets li + li {
+  margin-top: 0.3mm;
+}
+
+.cv-group {
+  font-size: 11.5pt;
+  font-weight: 700;
+}
+
+.cv-plain {
+  margin-top: 1mm;
+}
+
+/* ---------- small screens: the sheet becomes a page of its own ---------- */
+@media screen and (max-width: 840px) {
+  .sheet {
+    width: auto;
+    min-height: 0;
+    margin: 12px;
+    padding: 24px 20px;
+  }
+
+  .cv-head h1 {
+    font-size: 30px;
+  }
+
+  .cv-contact {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .cv-contact li:not(:last-child)::after {
+    content: none;
+  }
+
+  .cv-line {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+/* ---------- print ---------- */
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .bar {
+    display: none;
+  }
+
+  /* the page margins come from @page */
+  .sheet {
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .cv-item {
+    break-inside: avoid;
+  }
+
+  .cv-section h2 {
+    break-after: avoid;
+  }
+}

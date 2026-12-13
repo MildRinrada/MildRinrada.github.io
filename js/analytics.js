@@ -32,7 +32,8 @@ function readNoTrack() {
 }
 
 // path: count this page under its own name instead (the 404 page passes /404/<the address that was asked for>)
-export function initAnalytics({ code, company, from, path: own }) {
+// page: 'town' counts the 3D town under /town/… so it stays apart from the home page
+export function initAnalytics({ code, company, from, path: own, page = '' }) {
   const skip = readNoTrack();
   if (!code || skip || local()) return;
   who = company || 'direct';
@@ -46,7 +47,8 @@ export function initAnalytics({ code, company, from, path: own }) {
     s.onerror = () => resolve(); // blocked by an ad blocker: carry on without counts
   });
   document.head.append(s);
-  const path = own ?? (company ? `/to/${company}${from ? ` (${from})` : ''}` : from ? `/ (${from})` : '/');
+  const base = page ? `/${page}` : '';
+  const path = own ?? (company ? `${base}/to/${company}${from ? ` (${from})` : ''}` : from ? `${base}/ (${from})` : `${base}/`);
   send({ path, title: document.title });
 }
 

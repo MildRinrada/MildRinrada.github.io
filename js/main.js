@@ -28,7 +28,7 @@ const lightbox = $('#lightbox');
 const matcher = $('#matcher');
 
 // `hidden: true` in data/town.js keeps a project out of the town, the list, the CV, the matcher and the terminal.
-const places = allPlaces.filter((p) => !p.hidden);
+const places = allPlaces.filter((p) => !p.hidden && p.at); // a place without `at` (no building) is on the home page only
 
 const ABOUT = { id: 'about', kind: 'about', icon: 'person', title: `${site.name} (${site.nickname})` };
 const AWARDS = { id: 'achievements', kind: 'achievements', icon: 'trophy', title: 'Achievements' };
@@ -749,7 +749,7 @@ function renderMatcher(noneFound = false) {
   const r = match.result;
   const placeChip = (id) => {
     const p = byId.get(id);
-    return el('span', { class: 'm-place', title: title(p) }, iconImg(p.icon));
+    return el('span', { class: 'm-place', title: title(p), text: tp(p, 'short') ?? title(p) });
   };
   const best = [...r.perPlace].sort((a, b) => b[1] - a[1]).slice(0, 5);
   out.replaceChildren(
@@ -1149,7 +1149,7 @@ async function boot() {
   });
   ctf = createCtf({ onCapture: (id) => track(`flag/${id}`) });
   ctf.inspect(params.get('to')); // ?to=<script>… is sanitised before it's shown, and earns a flag
-  initAnalytics({ code: site.analytics?.goatcounter, company, from: params.get('from') });
+  initAnalytics({ code: site.analytics?.goatcounter, company, from: params.get('from'), page: 'town' });
   wireUi();
 
   // Start in the right light straight away from the Bangkok clock; the weather call refines it.
