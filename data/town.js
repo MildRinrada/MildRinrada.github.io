@@ -244,7 +244,14 @@ export const places = [
         'Switching format is a single UPDATE that touches no chapter, with a round-trip test to prove it, and there is no conversion step to get wrong. There is deliberately no “accept all” for style edits: one click should never rewrite thirty sentences. Still to do: restoring old revisions, and moving files from local disk to S3.',
     },
     links: { live: '', repo: '' },
-    media: gallery('fictionthai', 4),
+    media: shots('fictionthai', [
+      { en: 'Home: featured stories, categories and the popular shelf', th: 'หน้าแรก: เรื่องแนะนำ หมวดหมู่ และเรื่องยอดนิยม' },
+      { en: 'Story page: cover, stats, synopsis, tags and chapters', th: 'หน้าเรื่อง: ปก สถิติ เรื่องย่อ แท็ก และสารบัญ' },
+      { en: 'Prose chapter reader with reading controls', th: 'หน้าอ่านตอนแบบร้อยแก้ว พร้อมแถบปรับการอ่าน' },
+      { en: 'Chat-style chapter reader', th: 'หน้าอ่านตอนแบบแชต' },
+      { en: 'Writer studio editor with the writing assistant', th: 'หน้าเขียนในสตูดิโอนักเขียน พร้อมเครื่องมือช่วยเขียน' },
+      { en: 'Community feed with reader and writer posts', th: 'หน้าชุมชน โพสต์จากนักอ่านและนักเขียน' },
+    ]),
   },
   {
     // Written from C:\Customer Service Github (README, docs/architecture.md, docs/features, docs/security).
