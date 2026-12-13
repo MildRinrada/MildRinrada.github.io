@@ -616,7 +616,12 @@ export const places = [
       { kind: 'backend', items: ['Python', 'Flask', 'Naive Bayes', 'attacut'] },
     ],
     links: { live: '', repo: 'https://github.com/MildRinrada/Thai-Sentence-Emotion-Detection-Website' },
-    media: gallery('thai-emotion-detection', 3),
+    media: shots('thai-emotion-detection', [
+      { en: 'A happy sentence, read as happiness', th: 'ประโยคดีใจ ทายว่า "ความสุข"' },
+      { en: 'A sad sentence, read as sadness', th: 'ประโยคเสียใจ ทายว่า "ความเศร้า"' },
+      { en: 'A loving sentence, read as love', th: 'ประโยคบอกรัก ทายว่า "ความรัก"' },
+      { en: 'An angry sentence, read as anger', th: 'ประโยคโมโห ทายว่า "ความโกรธ"' },
+    ]),
   },
   {
     // Written from https://github.com/MildRinrada/Movie-Recommendation-Bot-Line and the project deck.
