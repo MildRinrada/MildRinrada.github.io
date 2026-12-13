@@ -12,7 +12,6 @@ import { festivalNow } from './festivals.js';
 import { progress as saved } from './progress.js';
 import { createCtf } from './ctf.js';
 import { scanSite } from './scan.js';
-import { qrSvg } from './qr.js';
 import { consoleEgg } from './console.js';
 import { t, tIn, tp, ts, skillLabel, getLang, setLangValue, SAMPLE_JD } from './i18n.js';
 import { detectSkills, matchSkills, roleSkills, ROLES } from './skills.js';
@@ -68,7 +67,6 @@ let isBlueprint = false;
 let resumeOk = false;
 let match = null; // { kind: 'jd' | 'role', role?, result }
 let tour = null;
-let cvQr = null; // the CV's QR code, made ahead so Ctrl+P can print it straight away
 let awards = null; // achievements.js
 let ctf = null; // ctf.js
 const emailjs = site.contact?.emailjs;
@@ -410,8 +408,9 @@ function contactButtons() {
     { class: 'p-actions' },
     contactReady(emailjs) && current !== 'next-lot' && el('button', { class: 'btn btn-primary', type: 'button', onclick: openContact, text: t('contact.button') }),
     site.email && el('a', { class: `btn ${contactReady(emailjs) ? 'btn-ghost' : 'btn-primary'}`, href: `mailto:${site.email}`, text: t('btn.email') }),
-    resumeOk && el('a', { class: 'btn btn-ghost', href: site.resume, download: true, text: t('btn.resume'), onclick: () => track('resume/download') }),
-    el('button', { class: 'btn btn-ghost', type: 'button', onclick: printCv, text: t('btn.printCv') }),
+    resumeOk
+      ? el('a', { class: 'btn btn-ghost', href: site.resume, download: true, text: t('btn.resume'), onclick: () => track('resume/download') })
+      : el('button', { class: 'btn btn-ghost', type: 'button', onclick: printCv, text: t('btn.printCv') }),
     site.linkedin && el('a', { class: 'btn btn-ghost', href: site.linkedin, target: '_blank', rel: 'noopener', text: 'LinkedIn' }),
     el('a', { class: 'btn btn-ghost', href: site.github, target: '_blank', rel: 'noopener', text: 'GitHub' }),
   );
@@ -813,88 +812,10 @@ function closeMatcher() {
   if (!current) homeView();
 }
 
-// ---------- printable CV, built from the same data as the town ----------
-function buildCv() {
-  const cv = $('#cv');
-  const edu = ts(site, 'education');
-  const work = places.filter((p) => p.kind === 'work');
-  const projects = places.filter((p) => p.kind === 'project');
-  const contact = [site.email, site.github.replace(/^https?:\/\//, ''), site.linkedin?.replace(/^https?:\/\//, ''), site.url?.replace(/^https?:\/\//, '').replace(/\/$/, '')].filter(Boolean);
-  cv.lang = getLang();
-  cv.replaceChildren(
-    el(
-      'header',
-      { class: 'cv-head' },
-      photo('cv-photo'),
-      el('div', {}, el('h1', { text: `${site.name} (${site.nickname})` }), el('p', { class: 'cv-role', text: ts(site, 'role') }), el('p', { class: 'cv-contact' }, contact.map((c) => el('span', { text: c })))),
-    ),
-    el('section', {}, el('h2', { text: t('cv.profile') }), el('p', { text: `${ts(site, 'headline')} ${ts(site, 'bio')[0]}` })),
-    el(
-      'section',
-      {},
-      el('h2', { text: t('cv.experience') }),
-      work.map((p) =>
-        el(
-          'div',
-          { class: 'cv-item' },
-          el('div', { class: 'cv-row' }, el('b', { text: `${tp(p, 'tagline')}, ${title(p)}` }), el('span', { text: [tp(p, 'period'), tp(p, 'workMode')].filter(Boolean).join(', ') })),
-          el('ul', {}, tp(p, 'highlights').map((h) => el('li', { text: h }))),
-        ),
-      ),
-    ),
-    el('section', {}, el('h2', { text: t('cv.education') }), el('div', { class: 'cv-row' }, el('b', { text: edu.degree }), el('span', { text: 'KMITL' })), el('p', { text: edu.school })),
-    el('section', {}, el('h2', { text: t('cv.skills') }), site.about.skills.map((g) => el('p', { class: 'cv-skill' }, el('b', { text: `${skillLabel(g.label)}: ` }), g.items.join(', ')))),
-    el(
-      'section',
-      {},
-      el('h2', { text: t('cv.projects') }),
-      el(
-        'div',
-        { class: 'cv-projects' },
-        projects.map((p) =>
-          el(
-            'div',
-            { class: 'cv-proj' },
-            el('p', { class: 'cv-proj-title' }, el('b', { text: title(p) }), statusLabel(p) ? el('span', { text: ` (${statusLabel(p)})` }) : null),
-            el('p', { text: tp(p, 'tagline') }),
-            p.layers?.length ? el('p', { class: 'cv-stack', text: p.layers.flatMap((l) => l.items).slice(0, 7).join(', ') }) : null,
-          ),
-        ),
-      ),
-    ),
-    site.url && el('footer', { class: 'cv-foot', text: `${t('cv.interactive')}: ${cvUrl()}` }),
-  );
-  if (cvQr) $('.cv-head', cv).append(el('figure', { class: 'cv-qr' }, cvQr.cloneNode(true), el('figcaption', { text: t('cv.qr') })));
-}
-
-// The link printed on the CV, and inside its QR code. A CV printed from a ?to= link keeps it, so the
-// company that scans it lands on its own reserved lot; ?from=cv tells the visit counter it came from paper.
-function cvUrl() {
-  if (!site.url) return '';
-  const u = new URL(site.url);
-  if (company) u.searchParams.set('to', company);
-  u.searchParams.set('lang', getLang());
-  return u.toString();
-}
-
-function makeCvQr() {
-  if (!site.url) return Promise.resolve();
-  const u = new URL(cvUrl());
-  u.searchParams.set('from', 'cv');
-  return qrSvg(u.toString())
-    .then((svg) => (cvQr = svg))
-    .catch(() => (cvQr = null));
-}
-
-async function printCv() {
+// The CV is the one-page English cv.html (the same page assets/resume.pdf is printed from), never a copy built here.
+function printCv() {
   track('cv/print');
-  await makeCvQr(); // the language may have changed since it was made
-  buildCv();
-  // let the photo decode before the print dialog snapshots the page
-  const img = $('#cv .cv-photo');
-  const go = () => window.print();
-  if (img?.tagName === 'IMG' && !img.complete) img.addEventListener('load', go, { once: true });
-  else go();
+  window.open('cv.html', '_blank', 'noopener');
 }
 
 // ---------- toggles ----------
@@ -1079,8 +1000,6 @@ function wireUi() {
   $('.lb-prev', lightbox).addEventListener('click', () => stepLightbox(-1));
   $('.lb-next', lightbox).addEventListener('click', () => stepLightbox(1));
   lightbox.addEventListener('click', (e) => e.target === lightbox && closeLightbox());
-  // Ctrl+P prints the CV rather than a screenshot of a canvas
-  window.addEventListener('beforeprint', buildCv);
 
   document.addEventListener('keydown', (e) => {
     if (lb) {
@@ -1265,8 +1184,6 @@ async function boot() {
     awards.release(); // notices earned while loading (a night visit, say) show once the town is up
   }, 600);
 
-  // made while the visitor looks around, so the print dialog never waits on it
-  (window.requestIdleCallback ?? setTimeout)(() => makeCvQr());
 
   // the 404 page links to ?view=list
   const fromHash = decodeURIComponent(location.hash.slice(1));
