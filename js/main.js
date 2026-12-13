@@ -937,7 +937,7 @@ function syncThemeColor() {
   $('meta[name="theme-color"]').content = isBlueprint ? '#0d4fa3' : isNight ? '#0b1026' : '#a9d8ff';
 }
 
-// Interface language. Order of preference: ?lang=, the visitor's last choice, the browser language.
+// Interface language. Order of preference: ?lang=, the visitor's last choice, English.
 function setLang(next, { remember = true } = {}) {
   setLangValue(next);
   const lang = getLang();
@@ -1129,8 +1129,8 @@ function setProgress(f) {
 }
 
 async function boot() {
-  const browserThai = (navigator.languages ?? [navigator.language]).some((l) => l?.toLowerCase().startsWith('th'));
-  setLang(params.get('lang') ?? storage.get('lang') ?? (browserThai ? 'th' : 'en'), { remember: false });
+  // English first; Thai only when asked for (?lang=th) or chosen before with the TH button
+  setLang(params.get('lang') ?? storage.get('lang') ?? 'en', { remember: false });
   if (festival) body.classList.add(`fest-${festival}`);
   awards = createAchievements({
     places,

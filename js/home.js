@@ -493,6 +493,7 @@ function wireViewer() {
 }
 
 // ---------- language and boot ----------
+const pillWatch = new IntersectionObserver(([e]) => $('.pill').classList.toggle('is-on', !e.isIntersecting));
 function render() {
   const lang = getLang();
   document.documentElement.lang = lang;
@@ -502,6 +503,9 @@ function render() {
   $('.pill-cv').replaceChildren(resumeButton('btn btn-solid btn-sm'));
   $('#main').replaceChildren(...[hero(), fit(), work(), experience(), skills(), contact()].filter(Boolean));
   footer();
+  // the pill menu floats in once the top of the first screen has scrolled away (watch the new one after each render)
+  pillWatch.disconnect();
+  pillWatch.observe($('.hero-top'));
   if ($('#viewer').open) renderViewer();
 }
 
@@ -526,10 +530,8 @@ function goToHash() {
 }
 
 function boot() {
-  const browserThai = (navigator.languages ?? [navigator.language]).some((l) => l?.toLowerCase().startsWith('th'));
-  setLang(params.get('lang') ?? storage.get('lang') ?? (browserThai ? 'th' : 'en'), { remember: false });
-  // the pill menu floats in once the first screen has scrolled away
-  new IntersectionObserver(([e]) => $('.pill').classList.toggle('is-on', !e.isIntersecting), { threshold: 0 }).observe($('.hero-top'));
+  // English first; Thai only when asked for (?lang=th) or chosen before with the TH button
+  setLang(params.get('lang') ?? storage.get('lang') ?? 'en', { remember: false });
   wireViewer();
   goToHash();
   initAnalytics({ code: site.analytics?.goatcounter, company, from: params.get('from') });

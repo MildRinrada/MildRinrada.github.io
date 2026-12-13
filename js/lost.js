@@ -43,7 +43,7 @@ function show(kind) {
   } catch {
     /* storage blocked */
   }
-  lang ??= (navigator.languages ?? [navigator.language]).some((l) => l?.toLowerCase().startsWith('th')) ? 'th' : 'en';
+  lang ??= 'en';
   setLangValue(lang);
   document.documentElement.lang = lang === 'th' ? 'th' : 'en';
   document.title = t('404.pageTitle');

@@ -25,7 +25,7 @@ export const site = {
   // changing anything here, run  node tools/make-cv.mjs  to print it again. Empty = the buttons print the page instead.
   resume: 'assets/resume.pdf',
   // The projects on the CV, in order, each with its one-line `cv` text (below).
-  cvProjects: ['customer-service', 'dark-grill', 'happy-paws-clinic', 'securesight'],
+  cvProjects: ['customer-service', 'mrta-learning-center', 'happy-paws-clinic', 'securesight'],
   // What only the CV shows. phone: printed first in the contact line when set, e.g. '08x-xxx-xxxx'. The CV PDF is
   // public on the site, so the number would be too.
   // The featured projects on the home page (index.html), in order, when the link names no role.
@@ -644,8 +644,13 @@ export const places = [
       { kind: 'data', items: ['CSV dataset'] },
     ],
     links: { live: '', repo: 'https://github.com/MildRinrada/Movie-Recommendation-Bot-Line' },
-    // A PDF shows its first page as the thumbnail, with buttons to open and download it.
-    media: { images: [{ src: 'assets/projects/line-movie-bot/project-AI.pdf', type: 'pdf' }] },
+    // The chat on a phone first; the project deck (PDF) stays as its own link.
+    media: {
+      images: [
+        { src: 'assets/projects/line-movie-bot/01.webp', caption: { en: 'Asking by genre and language, the menu, and a recommendation with its trailer button', th: 'ถามตามแนวและภาษา เมนูหลัก และหนังที่แนะนำพร้อมปุ่มดูตัวอย่าง' } },
+        { src: 'assets/projects/line-movie-bot/project-AI.pdf', type: 'pdf' },
+      ],
+    },
   },
   {
     id: 'kpop-mart',
@@ -706,6 +711,7 @@ export const places = [
     title: 'MRTA Learning Center',
     short: 'MRTA Learning Center',
     tagline: 'Seven Laravel apps behind one sign-in',
+    cv: 'A learning centre platform for the MRTA: seven Laravel 13 apps (portal, e-learning, e-library, booking, knowledge centre, news) behind one sign-in, with two-factor authentication, role-based permissions and a threat monitor.',
     category: 'Work project at Bookdose',
     status: 'building',
     statusNote: 'On staging',
@@ -720,12 +726,22 @@ export const places = [
       'About 860 of my commits across the seven repositories since March 2026.',
     ],
     layers: [
-      { kind: 'frontend', items: ['Blade', 'Tailwind CSS', 'Alpine.js', 'Vite'] },
       { kind: 'backend', items: ['PHP 8.3', 'Laravel 13', 'Laravel Sanctum', 'JWT', 'Laravel Reverb'] },
+      { kind: 'frontend', items: ['Blade', 'Tailwind CSS', 'Alpine.js', 'Vite'] },
       { kind: 'data', items: ['MySQL'] },
     ],
     links: {},
-    media: { images: [] },
+    // Public pages of the staging sites (mrta-portal / -elearn / -booking / -belib-staging.belib.app), no sign-in.
+    media: shots('mrta-learning-center', [
+      { en: 'Portal home with service shortcuts', th: 'หน้าแรกพอร์ทัลและทางลัดบริการ' },
+      { en: 'e-Learning course catalogue', th: 'รายการหลักสูตร e-Learning' },
+      { en: 'Visit booking: pick a date and time slot', th: 'จองเข้าชม: เลือกวันและรอบเวลา' },
+      { en: 'e-Library home with search', th: 'หน้าแรกห้องสมุดดิจิทัล' },
+      { en: 'News and events calendar', th: 'ข่าวสารและปฏิทินกิจกรรม' },
+      { en: 'Course detail', th: 'รายละเอียดหลักสูตร' },
+      { en: 'Special events', th: 'กิจกรรมพิเศษ' },
+      { en: 'E-book detail', th: 'รายละเอียดอีบุ๊ก' },
+    ]),
   },
   {
     // Written from https://github.com/MildRinrada/Dark-Grill-Web-Demo (README) and the Dev Portal page.

@@ -215,6 +215,7 @@ button {
 
 .bullets {
   display: grid;
+  align-content: start;
   gap: 6px;
   padding-left: 1.4em;
 }
@@ -710,6 +711,7 @@ html[lang='th'] .sub-head {
 .feature-cols {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start; /* opening "How I built it" on the right must not stretch the list on the left */
   gap: 24px 64px;
   padding-left: 80px;
   font-size: 18px;
