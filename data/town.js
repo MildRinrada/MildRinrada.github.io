@@ -97,7 +97,8 @@ export const site = {
   // The figures on the first screen: outcomes an HR reader can weigh, not counts of code. Years at work are
   // already in the line under the name, so they are not repeated here.
   proof: [
-    { value: '3', label: 'organisations I build systems for at Bookdose: a school, a foundation and the MRTA' },
+    // a name HR knows weighs more than a small number
+    { value: 'MRTA', label: 'and 2 more organisations I build systems for at Bookdose: a school and a foundation' },
     { value: '2', label: 'live demos anyone can open and try: Dark Grill and Happy Paws' },
     { value: '3.56', label: 'GPAX, First Class Honors at KMITL' },
   ],
@@ -762,7 +763,7 @@ export const places = [
       { kind: 'frontend', items: ['Blade', 'Tailwind CSS', 'Alpine.js', 'Vite'] },
       { kind: 'data', items: ['MySQL'] },
     ],
-    links: {},
+    links: { live: 'https://mrta-portal-staging.belib.app/', staging: true }, // the client's staging portal: public, no sign-in; labelled "Staging site"
     // Public pages of the staging sites (mrta-portal / -elearn / -booking / -belib-staging.belib.app), no sign-in.
     media: shots('mrta-learning-center', [
       { en: 'Portal home with service shortcuts', th: 'หน้าแรกพอร์ทัลและทางลัดบริการ' },

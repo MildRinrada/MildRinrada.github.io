@@ -1,5 +1,6 @@
 /* The home page (index.html). Black on warm paper, one heavy display face for the big words, and the colours of
-   the KMITL graduation gown in the portrait: its red for the actions and the figures, its gold for the rules.
+   the KMITL graduation gown in the portrait. Red has one meaning: press this (one main button per screen, and
+   links as they are pointed at). Gold is the sash: rules and markers. Everything else stays black.
    Prints as a two-page CV (bottom of this file). */
 
 :root {
@@ -326,7 +327,7 @@ button {
 .hello {
   display: inline-block;
   padding: 4px 12px;
-  background: var(--red);
+  background: var(--ink);
   color: #fff;
   font-size: 15px;
   font-weight: 600;
@@ -395,8 +396,7 @@ button {
 }
 
 .hero-basics li:first-child {
-  border-color: var(--red);
-  background: var(--red);
+  background: var(--ink);
   color: #fff;
 }
 
@@ -468,7 +468,6 @@ button {
 }
 
 .stat strong {
-  color: var(--red-ink);
   font: 400 clamp(32px, 3.2vw, 44px) / 1 var(--display);
 }
 
@@ -542,7 +541,6 @@ button {
 }
 
 .num {
-  color: var(--red-ink);
   font: 400 clamp(28px, 2.6vw, 36px) / 1 var(--display);
 }
 

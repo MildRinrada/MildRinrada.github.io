@@ -136,11 +136,13 @@ function chips(items, n = 99) {
   );
 }
 
-function reachButtons({ copy = false } = {}) {
+// Red means "press this", and each screen has one: the résumé on the first screen, email in the contact block.
+function reachButtons({ copy = false, resume = false } = {}) {
   return el(
     'div',
     { class: 'actions' },
-    site.email && el('a', { class: 'btn btn-solid', href: `mailto:${site.email}`, text: t('btn.email'), onclick: () => track('contact/email') }),
+    resume && resumeButton('btn btn-solid'),
+    site.email && el('a', { class: `btn ${resume ? 'btn-line' : 'btn-solid'}`, href: `mailto:${site.email}`, text: t('btn.email'), onclick: () => track('contact/email') }),
     copy && site.email && el('button', { class: 'btn btn-line', type: 'button', text: t('home.copy'), onclick: copyEmail }),
     site.linkedin && el('a', { class: 'btn btn-line', href: site.linkedin, ...out, text: 'LinkedIn', onclick: () => track('contact/linkedin') }),
     el('a', { class: 'btn btn-line', href: site.github, ...out, text: 'GitHub', onclick: () => track('contact/github') }),
@@ -183,7 +185,7 @@ function hero() {
     el(
       'div',
       { class: 'wrap hero-inner' },
-      el('div', { class: 'hero-top' }, company ? el('p', { class: 'hello', text: t('home.hello', { company }) }) : el('span'), el('div', { class: 'hero-actions' }, langButton(), resumeButton('btn btn-solid btn-sm'))),
+      el('div', { class: 'hero-top' }, company ? el('p', { class: 'hello', text: t('home.hello', { company }) }) : el('span'), el('div', { class: 'hero-actions' }, langButton())),
       el(
         'div',
         { class: 'hero-main' },
@@ -199,7 +201,7 @@ function hero() {
             job && el('div', {}, el('dt', { text: t('home.fact.now') }), el('dd', { text: `${tp(job, 'tagline')}, ${title(job)} (${t('home.fact.since', { period: since(job) })})` })),
             edu && el('div', {}, el('dt', { text: t('home.fact.edu') }), el('dd', { text: `${edu.degree}, ${school ? title(school) : edu.school}` })),
           ),
-          reachButtons(),
+          reachButtons({ resume: true }),
           el('p', { class: 'print-only print-contact', text: reach.join('   |   ') }),
         ),
         site.photo && el('figure', { class: 'hero-portrait' }, el('img', { src: site.photo, width: 800, height: 800, alt: t('home.photoAlt', { name }), fetchpriority: 'high' })),
@@ -241,7 +243,7 @@ function links(p) {
   const shots = v.filter((m) => !isVideo(m)).length;
   const go = (kind) => () => track(`link/${p.id}/${kind}`);
   const list = [
-    p.links?.live && el('a', { class: 'link', href: p.links.live, ...out, text: t('btn.live'), onclick: go('live') }),
+    p.links?.live && el('a', { class: 'link', href: p.links.live, ...out, text: t(p.links.staging ? 'btn.staging' : 'btn.live'), onclick: go('live') }),
     p.links?.design && el('a', { class: 'link', href: p.links.design, ...out, text: t('btn.design'), onclick: go('design') }),
     p.links?.repo && el('a', { class: 'link', href: p.links.repo, ...out, text: `${t('btn.code')} ↗`, onclick: go('repo') }),
     video >= 0 && el('button', { class: 'link', type: 'button', text: t('home.card.video'), onclick: () => openViewer(p, video) }),

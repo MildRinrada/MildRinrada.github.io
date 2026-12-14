@@ -395,7 +395,7 @@ function progress(p) {
 function linkButtons(p) {
   const links = [];
   const out = (kind) => () => track(`link/${p.id}/${kind}`);
-  if (p.links?.live) links.push(el('a', { class: 'btn btn-primary', href: p.links.live, target: '_blank', rel: 'noopener', text: t('btn.live'), onclick: out('live') }));
+  if (p.links?.live) links.push(el('a', { class: 'btn btn-primary', href: p.links.live, target: '_blank', rel: 'noopener', text: t(p.links.staging ? 'btn.staging' : 'btn.live'), onclick: out('live') }));
   if (p.links?.design) links.push(el('a', { class: `btn ${links.length ? 'btn-ghost' : 'btn-primary'}`, href: p.links.design, target: '_blank', rel: 'noopener', text: t('btn.design'), onclick: out('design') }));
   if (p.links?.repo) links.push(el('a', { class: 'btn btn-ghost', href: p.links.repo, target: '_blank', rel: 'noopener', text: t('btn.code'), onclick: out('repo') }));
   if (p.links?.map) links.push(el('a', { class: 'btn btn-ghost', href: p.links.map, target: '_blank', rel: 'noopener', text: t('btn.map'), onclick: out('map') }));

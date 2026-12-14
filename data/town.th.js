@@ -35,7 +35,7 @@ export const th = {
     openTo: 'ตำแหน่ง Full-Stack',
 
     proof: [
-      { value: '3', label: 'องค์กรที่ฉันทำระบบให้ที่ Bookdose: โรงเรียน มูลนิธิ และ รฟม.' },
+      { value: 'รฟม.', label: 'และอีก 2 องค์กรที่ฉันทำระบบให้ที่ Bookdose คือ โรงเรียนและมูลนิธิ' },
       { value: '2', label: 'เดโมที่เปิดลองใช้ได้จริง: Dark Grill และ Happy Paws' },
       { value: '3.56', label: 'เกรดเฉลี่ย เกียรตินิยมอันดับ 1 สจล.' },
     ],

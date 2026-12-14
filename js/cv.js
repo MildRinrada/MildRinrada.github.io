@@ -106,7 +106,7 @@ function render() {
       ? section(
           'Projects',
           projects.map((p) => {
-            const links = [p.links?.live && link(p.links.live, 'Live demo', 'u'), p.links?.repo && link(p.links.repo, 'Source', 'u')].filter(Boolean);
+            const links = [p.links?.live && link(p.links.live, p.links.staging ? 'Staging site' : 'Live demo', 'u'), p.links?.repo && link(p.links.repo, 'Source', 'u')].filter(Boolean);
             return entry({
               title: p.links?.live || p.links?.repo ? link(p.links.live || p.links.repo, p.title) : p.title,
               date: links.length ? links.flatMap((a, i) => (i ? [el('span', { class: 'cv-sep', text: '|' }), a] : [a])) : null,
