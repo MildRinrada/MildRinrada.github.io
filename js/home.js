@@ -338,8 +338,17 @@ function work() {
     t('home.work.sub'),
     el('div', { class: 'features' }, featured.map(feature)),
     others.length ? el('h3', { class: 'sub-head', text: t('home.more.title') }) : null,
-    others.length ? el('ul', { class: 'cards' }, others.map(card)) : null,
+    // On a phone the other projects wait behind one button, so the page reaches Experience in a few swipes.
+    // The button is hidden on wider screens, where the cards are always shown.
+    others.length ? el('button', { class: 'btn btn-line more-toggle', type: 'button', 'aria-controls': 'more-cards', 'aria-expanded': 'false', text: t('home.more.show', { n: others.length }), onclick: openCards }) : null,
+    others.length ? el('ul', { class: 'cards', id: 'more-cards' }, others.map(card)) : null,
   );
+}
+
+function openCards() {
+  $('#more-cards')?.classList.add('is-open');
+  $('.more-toggle')?.remove();
+  track('more/open');
 }
 
 // ---------- experience and education ----------
@@ -507,6 +516,7 @@ function goToHash() {
   const id = params.get('view') === 'list' ? 'work' : decodeURIComponent(location.hash.slice(1));
   const target = id && document.getElementById(id);
   if (!target) return;
+  if (target.closest('#more-cards')) openCards(); // a link to one of the folded projects opens them first
   target.scrollIntoView();
   if (target.matches('article, li')) target.classList.add('is-target');
 }

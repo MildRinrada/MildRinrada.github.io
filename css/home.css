@@ -753,6 +753,10 @@ html[lang='th'] .sub-head {
   font-size: 16px;
 }
 
+.more-toggle {
+  display: none;
+}
+
 .is-target {
   outline: 2px solid var(--ink);
   outline-offset: 8px;
@@ -1118,30 +1122,50 @@ html[lang='th'] .sub-head {
     min-height: 0;
   }
 
-  /* the photo comes first on a phone, small, then the name */
+  /* on a phone the photo sits small beside the name, so the résumé button stays on the first screen */
   .hero-main {
+    position: relative;
     grid-template-columns: 1fr;
   }
 
   .hero-portrait {
-    order: -1;
-    width: min(46%, 220px);
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 84px;
   }
 
+  .hero h1 {
+    padding-right: 100px;
+  }
+
+  .hero-text {
+    gap: 18px;
+  }
+
+  /* each figure above what it means, as on a wide screen, one under the other */
   .hero-proof {
     grid-template-columns: 1fr;
   }
 
   .stat,
   .stat + .stat {
-    grid-template-columns: 96px minmax(0, 1fr);
-    align-items: baseline;
     padding: 14px 0;
     border-left: 0;
   }
 
   .stat + .stat {
     border-top: 1px solid var(--line);
+  }
+
+  .more-toggle {
+    display: flex;
+    width: 100%;
+    margin-top: 20px;
+  }
+
+  .cards:not(.is-open) {
+    display: none;
   }
 
   .fit-inner,
@@ -1163,7 +1187,11 @@ html[lang='th'] .sub-head {
 
   .hero-text .actions .btn,
   .contact-main .actions .btn {
-    flex: 1 1 calc(50% - 5px);
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0 8px;
+    font-size: 13px;
+    letter-spacing: 0.02em;
   }
 
   .hero-text .actions .btn-solid,
