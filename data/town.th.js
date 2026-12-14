@@ -34,7 +34,11 @@ export const th = {
 
     openTo: 'ตำแหน่ง Full-Stack',
 
-    proof: [{ value: '3.56', label: 'เกรดเฉลี่ย เกียรตินิยมอันดับ 1 สจล.' }],
+    proof: [
+      { value: '3', label: 'องค์กรที่ฉันทำระบบให้ที่ Bookdose: โรงเรียน มูลนิธิ และ รฟม.' },
+      { value: '2', label: 'เดโมที่เปิดลองใช้ได้จริง: Dark Grill และ Happy Paws' },
+      { value: '3.56', label: 'เกรดเฉลี่ย เกียรตินิยมอันดับ 1 สจล.' },
+    ],
 
     pitch: {
 
@@ -292,7 +296,7 @@ export const th = {
 
       tagline: 'เว็บไซต์ทางการของโรงเรียนมัธยมวัดหนองแขม',
 
-      category: 'เว็บไซต์',
+      category: 'งานในบริษัท Bookdose',
 
       summary: 'พัฒนาและดูแลเว็บไซต์ทางการของโรงเรียนมัธยมวัดหนองแขม ทั้ง frontend และ backend',
 
@@ -308,7 +312,7 @@ export const th = {
 
       tagline: 'เว็บไซต์ทางการของมูลนิธิ',
 
-      category: 'เว็บไซต์',
+      category: 'งานในบริษัท Bookdose',
 
       summary: 'พัฒนาและดูแลเว็บไซต์ทางการของมูลนิธิศูนย์นมแม่ประเทศไทย ทั้ง frontend และ backend',
 

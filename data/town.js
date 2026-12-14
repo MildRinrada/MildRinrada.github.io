@@ -94,9 +94,13 @@ export const site = {
 
   // The two numbers in the corner of the home page's first screen (index.html): the first sits on the page, the
   // second in the black box. Facts someone can check in the projects below. Thai labels: site.proof in data/town.th.js.
-  // The figures on the first screen, in words an HR reader can weigh. Years at work and the project count
-  // are worked out on the page, so only the fixed one lives here.
-  proof: [{ value: '3.56', label: 'GPAX, First Class Honors at KMITL' }],
+  // The figures on the first screen: outcomes an HR reader can weigh, not counts of code. Years at work are
+  // already in the line under the name, so they are not repeated here.
+  proof: [
+    { value: '3', label: 'organisations I build systems for at Bookdose: a school, a foundation and the MRTA' },
+    { value: '2', label: 'live demos anyone can open and try: Dark Grill and Happy Paws' },
+    { value: '3.56', label: 'GPAX, First Class Honors at KMITL' },
+  ],
   // The tall photo in the middle of the home page's first screen, behind which DEVELOPER is set large.
   // heroCutout, the same photo with its background removed (transparent WebP, cropped at the knees and faded out),
   // stands in front of the word with no frame. Set heroCutout to null to go back to heroPhoto in an arched frame.
@@ -444,7 +448,7 @@ export const places = [
     title: 'NK Digital Library',
     short: 'NK Library',
     tagline: 'Official website of Matthayom Wat Nongkhaem School',
-    category: 'Website',
+    category: 'Work project at Bookdose',
     status: 'live',
     at: { pos: [-5.0, 1.6] },
     model: { file: 'commercial/building-k.glb', scale: 1 },
@@ -473,7 +477,7 @@ export const places = [
     title: 'Thai Breastfeeding Center Foundation',
     short: 'Breastfeeding Center',
     tagline: 'Official foundation website',
-    category: 'Website',
+    category: 'Work project at Bookdose',
     status: 'live',
     at: { pos: [-3.0, 1.55] },
     model: { file: 'suburban/building-type-f.glb', scale: 0.95 },

@@ -176,11 +176,7 @@ function hero() {
   const name = site.fullName ?? site.name;
   const reach = [site.email, site.linkedin?.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''), site.github.replace(/^https?:\/\//, '')].filter(Boolean);
   const basics = [years && t('home.basics.years', { n: years }), ts(site, 'based'), ts(site, 'openTo') && t('home.basics.open', { roles: ts(site, 'openTo') })].filter(Boolean);
-  const stats = [
-    years && job && { value: String(years), label: t('home.stat.years', { company: title(job) }) },
-    ...(ts(site, 'proof') ?? []),
-    { value: String(projects.length), label: t('home.stat.projects') },
-  ].filter(Boolean);
+  const stats = ts(site, 'proof') ?? [];
   return el(
     'section',
     { class: 'hero', id: 'top', 'aria-labelledby': 'hero-title' },
