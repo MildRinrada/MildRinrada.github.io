@@ -29,7 +29,8 @@ export const site = {
   // What only the CV shows. phone: printed first in the contact line when set, e.g. '08x-xxx-xxxx'. The CV PDF is
   // public on the site, so the number would be too.
   // The featured projects on the home page (index.html), in order, when the link names no role.
-  featured: ['customer-service', 'mrta-learning-center', 'dark-grill', 'happy-paws-clinic'],
+  // the three projects told in full on the home page; every other project is a small card below them
+  featured: ['dark-grill', 'mrta-learning-center', 'happy-paws-clinic'],
   cv: {
     phone: '',
     school: "King Mongkut's Institute of Technology Ladkrabang",
@@ -51,7 +52,8 @@ export const site = {
   // workModes: any of 'onsite', 'hybrid', 'remote'.
   // There is deliberately no start date here: the source is public, and a date would say you're looking.
   // Put it in the link you send instead: &start=now, &start=30 (days of notice) or &start=2026-12-01.
-  based: '', // TODO
+  based: 'Nonthaburi',
+  openTo: 'Full-Stack roles', // the home page's first line: experience, where, and the work I'm after
   workModes: [], // TODO
 
   // Visit counts with GoatCounter (free, no cookies). Sign up at https://www.goatcounter.com and put your
@@ -83,14 +85,18 @@ export const site = {
       { label: 'Data & infra', items: ['PostgreSQL', 'MySQL', 'Redis', 'Docker', 'Nginx', 'Git', 'GitHub'] },
       { label: 'Tools', items: ['n8n', 'OWASP ZAP', 'Herd', 'XAMPP', 'Adobe Photoshop'] },
     ],
+    // The home page shows skills in two levels rather than one long list.
+    skillTiers: [
+      { label: 'Use every day at work', items: ['PHP', 'Laravel', 'Python', 'Next.js', 'NestJS', 'MySQL', 'Tailwind CSS', 'Docker', 'Git', 'n8n', 'OWASP ZAP'] },
+      { label: 'Built my own projects with', items: ['TypeScript', 'React', 'Node.js', 'Go', 'Gin', 'C#', 'ASP.NET Core', 'Django', 'FastAPI', 'Angular', 'PostgreSQL', 'Redis', 'Nginx'] },
+    ],
   },
 
   // The two numbers in the corner of the home page's first screen (index.html): the first sits on the page, the
   // second in the black box. Facts someone can check in the projects below. Thai labels: site.proof in data/town.th.js.
-  proof: [
-    { value: '~400', label: 'API routes across 29 backend modules' },
-    { value: '585', label: 'automated tests in Customer Service' },
-  ],
+  // The figures on the first screen, in words an HR reader can weigh. Years at work and the project count
+  // are worked out on the page, so only the fixed one lives here.
+  proof: [{ value: '3.56', label: 'GPAX, First Class Honors at KMITL' }],
   // The tall photo in the middle of the home page's first screen, behind which DEVELOPER is set large.
   // heroCutout, the same photo with its background removed (transparent WebP, cropped at the knees and faded out),
   // stands in front of the word with no frame. Set heroCutout to null to go back to heroPhoto in an arched frame.
@@ -529,6 +535,11 @@ export const places = [
     title: 'Happy Paws Clinic',
     short: 'Happy Paws',
     tagline: 'Veterinary clinic system, demo version',
+    brief: [
+      'Built the clinic’s public website and the staff system end to end: online booking, a live queue board, a calendar for each vet and a pet register.',
+      'Pet owners book without an account, and two people can never get the same slot, even when they click at the same moment.',
+      'Backed by 766 automated tests, and the live demo is open for anyone to try.',
+    ],
     cv: 'A veterinary clinic system with online booking, a live queue board and a pet register. A PostgreSQL exclusion constraint and Idempotency-Keys prevent double bookings, backed by 364 unit and 402 integration tests.',
     category: 'Full-stack project (demo)',
     // Written from the demo repo (C:\Portfolio Project\Happy Paws Clinic copy): the part of the system shown
@@ -723,6 +734,11 @@ export const places = [
     title: 'MRTA Learning Center',
     short: 'MRTA Learning Center',
     tagline: 'Seven Laravel apps behind one sign-in',
+    brief: [
+      'My job at Bookdose: full-stack PHP developer across all seven Laravel apps, from the database to the screens people use.',
+      'Built for the Mass Rapid Transit Authority of Thailand (MRTA): e-learning, an e-library, room and event booking and news, all behind one sign-in.',
+      'About 860 of my commits since March 2026; the system is on staging now.',
+    ],
     cv: 'A learning centre platform for the MRTA: seven Laravel 13 apps (portal, e-learning, e-library, booking, knowledge centre, news) behind one sign-in, with two-factor authentication, role-based permissions and a threat monitor.',
     category: 'Work project at Bookdose',
     status: 'building',
@@ -763,6 +779,12 @@ export const places = [
     icon: 'building_store',
     title: 'Dark Grill',
     tagline: 'Restaurant ordering system, from the table to the kitchen',
+    // The first thing a reader sees on the home page: what I did, who it is for, and what came of it.
+    brief: [
+      'Designed and built on my own, end to end: the customer website, a self-order kiosk, ordering by QR at the table, the kitchen screen and the back office.',
+      'Made for a burger restaurant with several branches: orders from every channel arrive on one kitchen screen as they happen.',
+      'A dish switches itself off when an ingredient runs out, and the live demo runs the whole system in the browser.',
+    ],
     cv: 'An ordering system for a multi-branch restaurant: web, table QR, kiosk and LINE orders on one kitchen display, with stock deducted by recipe and PromptPay or cash payments.',
     category: 'Full-stack project (demo)',
     status: 'live',

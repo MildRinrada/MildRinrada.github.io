@@ -295,6 +295,7 @@ button {
 }
 
 /* ---------- first screen ---------- */
+/* The name is the biggest thing on the page; under it, the four answers HR looks for first. */
 .hero {
   border-bottom: 1px solid var(--line);
 }
@@ -302,24 +303,23 @@ button {
 .hero-inner {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
-  gap: clamp(16px, 2.4vh, 28px);
+  gap: clamp(24px, 4vh, 48px);
   min-height: calc(100vh - var(--top));
   min-height: calc(100svh - var(--top));
   padding-top: clamp(20px, 3vh, 36px);
-  padding-bottom: clamp(20px, 3vh, 36px);
+  padding-bottom: clamp(24px, 4vh, 44px);
 }
 
 .hero-top {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 16px 40px;
+  gap: 12px 40px;
 }
 
 .hello {
   display: inline-block;
-  margin-bottom: 10px;
   padding: 4px 12px;
   background: var(--ink);
   color: #fff;
@@ -327,29 +327,79 @@ button {
   font-weight: 600;
 }
 
-.hero h1 {
-  display: grid;
-  gap: 4px;
-}
-
-.hero-name {
-  font: 400 clamp(22px, 2.2vw, 28px) / 1.1 var(--display);
-  text-transform: uppercase;
-}
-
-.hero-role {
-  color: var(--ink-2);
-  font-size: 18px;
-  font-weight: 600;
-}
-
 .hero-actions {
-  position: relative;
-  z-index: 2;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
+}
+
+.hero-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(220px, 24vw, 340px);
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+}
+
+.hero-text {
+  display: grid;
+  align-content: center;
+  gap: 22px;
+}
+
+.hero h1 {
+  display: grid;
+  gap: 10px;
+}
+
+.hero-name {
+  font: 400 clamp(40px, 5.2vw, 76px) / 1 var(--display);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.hero-nick {
+  color: var(--ink-2);
+  font: 600 clamp(20px, 2vw, 28px) / 1 var(--font);
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.hero-role {
+  font-size: clamp(22px, 2.4vw, 32px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* "1.5 years experience | Nonthaburi | Open to Full-Stack roles" */
+.hero-basics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+
+.hero-basics li {
+  padding: 6px 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.hero-basics li:first-child {
+  background: var(--ink);
+  color: #fff;
+}
+
+.hero-lead {
+  max-width: 40ch;
+  color: var(--ink-2);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.45;
 }
 
 .hero-facts {
@@ -361,7 +411,7 @@ button {
 
 .hero-facts div {
   display: grid;
-  grid-template-columns: 84px minmax(0, 1fr);
+  grid-template-columns: 96px minmax(0, 1fr);
   gap: 12px;
 }
 
@@ -374,115 +424,50 @@ button {
   font-weight: 500;
 }
 
-.hero-facts dd.muted {
-  font-weight: 500;
-}
-
-/* the big word, and the photo standing in front of it */
-.hero-stage {
-  position: relative;
-  display: grid;
-  align-items: center;
-  min-height: clamp(320px, 52vh, 640px);
-}
-
-.hero-word {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1000 / 150;
-  overflow: visible;
-  fill: var(--ink);
-  font-family: var(--display);
-  font-size: 196px;
-}
-
-.hero-figure {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  aspect-ratio: 1029 / 1591;
-  transform: translateX(-50%);
-}
-
-.hero-figure:not(.is-cutout) {
+/* the introduction photo: a portrait beside the name, not a poster behind it */
+.hero-portrait {
   overflow: hidden;
-  border-radius: 999px 999px 6px 6px;
+  aspect-ratio: 4 / 5;
+  border-radius: 6px;
   background: var(--shade);
-  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.45);
 }
 
-/* the photo is a full-length shot under tall trees: zoom in on the person, keep the bench */
-.hero-figure img {
+.hero-portrait img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.42);
-  transform-origin: 50% 74%;
+  object-position: 50% 30%;
 }
 
-/* the cut-out stands larger than the word's band: up into the space above it and down to the stats */
-.hero-figure.is-cutout {
-  top: -22%;
-  bottom: -14%;
-}
-
-.hero-figure.is-cutout img {
-  object-fit: contain;
-  object-position: bottom;
-  transform: none;
-}
-
-.hero-foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px 48px;
-}
-
-.hero-pitch {
-  display: grid;
-  gap: 16px;
-  max-width: 560px;
-}
-
-.hero-lead {
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.45;
-}
-
+/* three figures, one style: a number and what it means */
 .hero-proof {
-  display: flex;
-  align-items: stretch;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1.5px solid var(--line-strong);
+  list-style: none;
 }
 
 .stat {
   display: grid;
-  align-content: end;
-  gap: 4px;
-  width: 200px;
-  padding: 16px 18px;
-  border: 1.5px solid var(--ink);
-  border-radius: 4px;
+  align-content: start;
+  gap: 6px;
+  padding: 18px 24px 0 0;
+}
+
+.stat + .stat {
+  padding-left: 24px;
+  border-left: 1px solid var(--line);
 }
 
 .stat strong {
-  font: 400 clamp(36px, 3.6vw, 48px) / 1 var(--display);
+  font: 400 clamp(32px, 3.2vw, 44px) / 1 var(--display);
 }
 
 .stat span {
+  color: var(--ink-2);
   font-size: 15px;
   font-weight: 600;
   line-height: 1.4;
-}
-
-.stat-dark {
-  background: var(--ink);
-  color: #fff;
 }
 
 .print-only {
@@ -564,7 +549,8 @@ button {
   overflow: hidden;
   border: 0;
   border-radius: 6px;
-  background: var(--shade);
+  /* what shows while a picture loads: a soft paper tone, not a flat grey slab */
+  background: linear-gradient(160deg, #ebe9e4, #dedbd5);
   cursor: zoom-in;
 }
 
@@ -573,7 +559,14 @@ button {
   height: 100%;
   object-fit: cover;
   object-position: top center;
-  transition: transform 0.5s var(--ease);
+  opacity: 0;
+  transition:
+    opacity 0.35s ease,
+    transform 0.5s var(--ease);
+}
+
+.shot img.is-in {
+  opacity: 1;
 }
 
 .shot:hover img {
@@ -602,13 +595,16 @@ html[lang='th'] .sub-head {
 }
 
 /* ---------- featured projects ---------- */
+/* screenshots on the left, the plain-words version on the right: one project fits about one screen */
 .features {
   display: grid;
 }
 
 .feature {
   display: grid;
-  gap: 28px;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: start; /* opening "How I built it" must not stretch the screenshots */
+  gap: 28px clamp(32px, 4vw, 56px);
   padding: clamp(40px, 5vw, 64px) 0;
   border-top: 1.5px solid var(--line-strong);
 }
@@ -618,28 +614,21 @@ html[lang='th'] .sub-head {
   border-top: 0;
 }
 
+.feature-text {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  font-size: 17px;
+}
+
 .feature-head {
   display: grid;
-  grid-template-columns: 64px minmax(0, 1fr);
-  align-items: start;
-  gap: 16px;
-}
-
-.feature-head .num {
-  padding-top: 0;
-}
-
-.feature-head .kind {
-  margin-bottom: 8px;
+  gap: 8px;
 }
 
 .feature h3 {
-  font: 400 clamp(22px, 2.2vw, 28px) / 1.15 var(--display);
+  font: 400 clamp(24px, 2.4vw, 32px) / 1.1 var(--display);
   text-transform: uppercase;
-}
-
-.feature-head .tagline {
-  margin-top: 10px;
 }
 
 .feature-shot {
@@ -649,17 +638,17 @@ html[lang='th'] .sub-head {
 /* one large screenshot over a row of three */
 .gallery {
   display: grid;
-  gap: 12px;
+  gap: 10px;
 }
 
 .gallery-main {
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
 }
 
 .gallery-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: 10px;
 }
 
 .gallery-row.n2 {
@@ -674,11 +663,12 @@ html[lang='th'] .sub-head {
   aspect-ratio: 16 / 10;
 }
 
-.gallery .shot {
+.gallery .shot,
+.card-shot {
   box-shadow: inset 0 0 0 1px var(--line);
 }
 
-/* the tools, each with its own logo */
+/* the tools, each with its own logo: only inside "How I built it" and on the experience entry */
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -690,8 +680,8 @@ html[lang='th'] .sub-head {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 36px;
-  padding: 6px 12px;
+  min-height: 34px;
+  padding: 5px 12px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: #fff;
@@ -708,68 +698,51 @@ html[lang='th'] .sub-head {
   object-fit: contain;
 }
 
-.feature-cols {
+.more-stack {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: start; /* opening "How I built it" on the right must not stretch the list on the left */
-  gap: 24px 64px;
-  padding-left: 80px;
-  font-size: 18px;
+  gap: 8px;
 }
 
-.feature-side {
-  display: grid;
-  align-content: start;
-  gap: 14px;
+.more-label {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-/* ---------- more projects, as an index ---------- */
-.rows {
-  list-style: none;
-  border-bottom: 1.5px solid var(--line-strong);
-}
-
-.row {
+/* ---------- more projects, as small cards ---------- */
+.cards {
   display: grid;
-  grid-template-columns: 64px 220px minmax(0, 1fr) minmax(0, 340px);
-  gap: 8px 24px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   align-items: start;
-  padding: 24px 0 12px;
-  border-top: 1.5px solid var(--line-strong);
+  gap: 40px 28px;
+  margin-top: 28px;
+  list-style: none;
 }
 
-.row .num {
-  padding-top: 0;
-  font-size: clamp(22px, 2vw, 28px);
-}
-
-.row-shot {
-  aspect-ratio: 16 / 10;
-}
-
-.row-main {
+.card {
   display: grid;
-  gap: 2px;
+  gap: 6px;
 }
 
-.row h4 {
-  font-size: 22px;
+.card-shot {
+  aspect-ratio: 16 / 10;
+  margin-bottom: 10px;
+}
+
+.card h4 {
+  font-size: 20px;
   font-weight: 700;
   line-height: 1.3;
 }
 
-.row .tagline {
-  font-size: 17px;
+.card .tagline {
+  font-size: 16px;
+  line-height: 1.5;
 }
 
-.row-side {
-  padding-top: 4px;
-}
-
-.row-side .chip {
-  min-height: 32px;
-  padding: 4px 10px;
-  font-size: 15px;
+.card .more-body {
+  font-size: 16px;
 }
 
 .is-target {
@@ -1121,16 +1094,12 @@ html[lang='th'] .sub-head {
 
 /* ---------- smaller screens ---------- */
 @media (max-width: 1024px) {
-  .feature-cols {
-    padding-left: 0;
+  .feature {
+    grid-template-columns: 1fr;
   }
 
-  .row {
-    grid-template-columns: 48px 150px minmax(0, 1fr);
-  }
-
-  .row-side {
-    grid-column: 3;
+  .feature-text {
+    max-width: 720px;
   }
 }
 
@@ -1139,73 +1108,37 @@ html[lang='th'] .sub-head {
     min-height: 0;
   }
 
-  .hero-stage {
-    display: block;
-    min-height: 0;
+  /* the photo comes first on a phone, small, then the name */
+  .hero-main {
+    grid-template-columns: 1fr;
   }
 
-  .hero-figure {
-    position: relative;
-    left: auto;
-    width: min(62%, 340px);
-    margin: -7% auto 0;
-    transform: none;
-  }
-
-  .hero-figure.is-cutout {
-    top: auto;
-    bottom: auto;
-    width: min(100%, 460px);
-    margin-top: -10%;
+  .hero-portrait {
+    order: -1;
+    width: min(46%, 220px);
   }
 
   .hero-proof {
-    width: 100%;
+    grid-template-columns: 1fr;
   }
 
-  .stat {
-    flex: 1;
-    width: auto;
+  .stat,
+  .stat + .stat {
+    grid-template-columns: 96px minmax(0, 1fr);
+    align-items: baseline;
+    padding: 14px 0;
+    border-left: 0;
+  }
+
+  .stat + .stat {
+    border-top: 1px solid var(--line);
   }
 
   .fit-inner,
-  .feature-cols,
   .entry,
   .skill-row,
   .contact-grid {
     grid-template-columns: 1fr;
-  }
-
-  .feature-head {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  .feature-head .num {
-    padding-top: 0;
-  }
-
-  .feature-shot {
-    aspect-ratio: 16 / 10;
-  }
-
-  .row {
-    grid-template-columns: 40px minmax(0, 1fr);
-    gap: 14px 16px;
-  }
-
-  .row .num {
-    grid-row: 1;
-  }
-
-  .row-shot {
-    grid-row: 1;
-    grid-column: 2;
-  }
-
-  .row-main,
-  .row-side {
-    grid-column: 2;
   }
 }
 
@@ -1218,12 +1151,12 @@ html[lang='th'] .sub-head {
     gap: 8px;
   }
 
-  .hero-pitch .actions .btn,
+  .hero-text .actions .btn,
   .contact-main .actions .btn {
     flex: 1 1 calc(50% - 5px);
   }
 
-  .hero-pitch .actions .btn-solid,
+  .hero-text .actions .btn-solid,
   .contact-main .actions .btn-solid {
     flex-basis: 100%;
   }
@@ -1282,12 +1215,10 @@ html[lang='th'] .sub-head {
   .fit,
   .band-sub,
   .contact,
-  .hero-stage,
+  .hero-portrait,
   .hero-proof,
-  .feature .summary,
+  .gallery,
   .entry-body > .summary,
-  .row-side .kind,
-  .row .num,
   .feature-head .num,
   .label {
     display: none !important;
@@ -1337,10 +1268,17 @@ html[lang='th'] .sub-head {
     font-size: 9pt;
   }
 
-  .hero-pitch {
-    max-width: none;
+  .hero-main {
+    display: block;
+  }
+
+  .hero-text {
     gap: 6pt;
-    margin-top: 10pt;
+  }
+
+  .hero-basics li {
+    padding: 1pt 6pt;
+    font-size: 9pt;
   }
 
   .hero-lead {
@@ -1380,14 +1318,12 @@ html[lang='th'] .sub-head {
 
   .features,
   .entries,
-  .skills,
-  .rows {
+  .skills {
     border: 0;
   }
 
   .feature,
-  .entry,
-  .row {
+  .entry {
     display: block;
     padding: 5pt 0;
     border: 0;
@@ -1398,43 +1334,30 @@ html[lang='th'] .sub-head {
     display: block;
   }
 
-  .feature-head .kind {
-    margin: 0;
-  }
-
   .feature h3 {
     font-size: 12pt;
   }
 
   .tagline,
-  .row .tagline,
-  .feature-head .tagline {
+  .card .tagline {
     margin: 0;
     font-size: 9pt;
     line-height: 1.35;
   }
 
-  .feature-cols {
+  .feature-text {
     display: block;
     margin-top: 3pt;
   }
 
-  .feature-cols .bullets {
-    margin-bottom: 3pt;
-  }
-
-  .rows {
-    display: grid;
+  .cards {
     grid-template-columns: repeat(4, 1fr);
     gap: 4pt 12pt;
+    margin: 0;
   }
 
-  .row h4 {
+  .card h4 {
     font-size: 10.5pt;
-  }
-
-  .row-side .stack {
-    display: none;
   }
 
   .entry-when {

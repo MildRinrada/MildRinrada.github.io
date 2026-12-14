@@ -8,7 +8,6 @@ import { initAnalytics, track } from './analytics.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-const SVG = 'http://www.w3.org/2000/svg';
 
 // `hidden: true` in data/town.js keeps a project off this page too
 const places = allPlaces.filter((p) => !p.hidden);
@@ -79,21 +78,22 @@ const stackOf = (p, n = 99) => [...new Set((p.layers ?? []).flatMap((l) => l.ite
 const out = { target: '_blank', rel: 'noopener' };
 const since = (p) => String(tp(p, 'period') ?? '').split(/\s+[–-]\s+/)[0];
 
-// A word set to the exact width of its box, whatever the screen: SVG text stretched with textLength.
-function bigWord(word, cls) {
-  const svg = document.createElementNS(SVG, 'svg');
-  svg.setAttribute('class', cls);
-  svg.setAttribute('viewBox', '0 0 1000 150');
-  svg.setAttribute('preserveAspectRatio', 'none');
-  svg.setAttribute('aria-hidden', 'true');
-  const text = document.createElementNS(SVG, 'text');
-  text.setAttribute('x', '0');
-  text.setAttribute('y', '143');
-  text.setAttribute('textLength', '1000');
-  text.setAttribute('lengthAdjust', 'spacingAndGlyphs');
-  text.textContent = word;
-  svg.append(text);
-  return svg;
+// Every screenshot has a 560px-wide copy in a sm/ folder beside it (tools/make-thumbs.py), for the small places
+// it shows up: thumbnails, cards. The full image loads only where it is shown large, or in the viewer.
+const smallOf = (src) => src.replace(/\/([^/]+)\.(png|webp|jpe?g)$/i, '/sm/$1.webp');
+const srcsetOf = (src) => `${smallOf(src)} 560w, ${src} 1440w`;
+// a picture fades in once it has loaded, over the paper-toned box that holds its place
+const shown = (e) => e.currentTarget.classList.add('is-in');
+
+// "Jul 2025 – Present" → months from then until today, for the "1.5 years" on the first screen
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+function yearsSince(period) {
+  const m = /([a-z]{3})[a-z]*\.?\s+(\d{4})/i.exec(String(period ?? ''));
+  const month = m ? MONTHS.indexOf(m[1].toLowerCase()) : -1;
+  if (month < 0) return null;
+  const now = new Date();
+  const months = (now.getFullYear() - Number(m[2])) * 12 + now.getMonth() - month;
+  return Math.max(0.5, Math.round(months / 6) / 2); // to the nearest half year
 }
 
 // ---------- shared pieces ----------
@@ -167,60 +167,35 @@ function section(id, heading, sub, ...content) {
 }
 
 // ---------- first screen ----------
+// Who, how senior, where, and what I'm looking for: the four things HR checks first, before any project.
 function hero() {
   const job = jobs[0];
   const school = schools[0];
   const edu = ts(site, 'education');
-  const proof = ts(site, 'proof') ?? site.proof ?? [];
-  const name = `${site.name} (${site.nickname})`;
+  const years = job ? yearsSince(job.period) : null;
+  const name = site.fullName ?? site.name;
   const reach = [site.email, site.linkedin?.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''), site.github.replace(/^https?:\/\//, '')].filter(Boolean);
-  const cut = site.heroCutout;
-  const pic = site.heroPhoto;
-  const figure = cut
-    ? el(
-        'figure',
-        { class: 'hero-figure is-cutout', style: `aspect-ratio: ${cut.width} / ${cut.height}` },
-        el('img', { src: cut.src, width: cut.width, height: cut.height, alt: t('home.photoAlt', { name }), fetchpriority: 'high' }),
-      )
-    : pic &&
-      el(
-        'figure',
-        { class: 'hero-figure' },
-        el('img', {
-          src: pic.src,
-          srcset: pic.small ? `${pic.small} ${Math.round((pic.width * 2) / 3)}w, ${pic.src} ${pic.width}w` : null,
-          sizes: '(max-width: 720px) 60vw, 26vw',
-          width: pic.width,
-          height: pic.height,
-          alt: t('home.photoAlt', { name }),
-          fetchpriority: 'high',
-        }),
-      );
+  const basics = [years && t('home.basics.years', { n: years }), ts(site, 'based'), ts(site, 'openTo') && t('home.basics.open', { roles: ts(site, 'openTo') })].filter(Boolean);
+  const stats = [
+    years && job && { value: String(years), label: t('home.stat.years', { company: title(job) }) },
+    ...(ts(site, 'proof') ?? []),
+    { value: String(projects.length), label: t('home.stat.projects') },
+  ].filter(Boolean);
   return el(
     'section',
     { class: 'hero', id: 'top', 'aria-labelledby': 'hero-title' },
     el(
       'div',
       { class: 'wrap hero-inner' },
+      el('div', { class: 'hero-top' }, company ? el('p', { class: 'hello', text: t('home.hello', { company }) }) : el('span'), el('div', { class: 'hero-actions' }, langButton(), resumeButton('btn btn-solid btn-sm'))),
       el(
         'div',
-        { class: 'hero-top' },
-        el('div', {}, company && el('p', { class: 'hello', text: t('home.hello', { company }) }), el('h1', { id: 'hero-title' }, el('span', { class: 'hero-name', text: name }), el('span', { class: 'hero-role', text: ts(site, 'role') }))),
+        { class: 'hero-main' },
         el(
           'div',
-          { class: 'hero-actions' },
-          langButton(),
-          el('a', { class: 'btn btn-quiet btn-sm', href: 'town.html', text: t('home.nav.town'), onclick: () => track('town/enter') }),
-          resumeButton('btn btn-solid btn-sm'),
-        ),
-      ),
-      el('div', { class: `hero-stage${cut ? ' has-cutout' : ''}` }, bigWord('DEVELOPER', 'hero-word'), figure),
-      el(
-        'div',
-        { class: 'hero-foot' },
-        el(
-          'div',
-          { class: 'hero-pitch' },
+          { class: 'hero-text' },
+          el('h1', { id: 'hero-title' }, el('span', { class: 'hero-name' }, name, site.nickname && el('span', { class: 'hero-nick', text: ` (${site.nickname})` })), el('span', { class: 'hero-role', text: ts(site, 'role') })),
+          basics.length ? el('ul', { class: 'hero-basics' }, basics.map((x) => el('li', { text: x }))) : null,
           el('p', { class: 'hero-lead', text: ts(site, 'headline') }),
           el(
             'dl',
@@ -231,14 +206,9 @@ function hero() {
           reachButtons(),
           el('p', { class: 'print-only print-contact', text: reach.join('   |   ') }),
         ),
-        proof.length
-          ? el(
-              'div',
-              { class: 'hero-proof' },
-              proof.slice(0, 2).map((x, i) => el('p', { class: `stat${i === 1 ? ' stat-dark' : ''}` }, el('strong', { text: x.value }), el('span', { text: x.label }))),
-            )
-          : null,
+        site.photo && el('figure', { class: 'hero-portrait' }, el('img', { src: site.photo, width: 800, height: 800, alt: t('home.photoAlt', { name }), fetchpriority: 'high' })),
       ),
+      stats.length ? el('ul', { class: 'hero-proof' }, stats.map((x) => el('li', { class: 'stat' }, el('strong', { text: x.value }), el('span', { text: x.label })))) : null,
     ),
   );
 }
@@ -263,8 +233,8 @@ function shot(p, cls) {
   const i = viewable(p).indexOf(c);
   return el(
     'button',
-    { class: cls, type: 'button', 'aria-label': `${t('img.open')}: ${title(p)}`, onclick: () => openViewer(p, i) },
-    el('img', { src: c.src, alt: '', loading: 'lazy', decoding: 'async', width: 1600, height: 1000 }),
+    { class: cls, type: 'button', title: t('img.open'), onclick: () => openViewer(p, i) },
+    el('img', { src: smallOf(c.src), alt: altOf(p, c), loading: 'lazy', decoding: 'async', width: 560, height: 350, onload: shown, onerror: shown }),
   );
 }
 
@@ -285,12 +255,15 @@ function links(p) {
   return list.length ? el('div', { class: 'links' }, list) : null;
 }
 
-// The long version, folded away: the rest of the highlights and the story behind the build.
-function details(p, skip, lead = null) {
-  const rest = (tp(p, 'highlights') ?? []).slice(skip);
+// The long version, folded away: the summary, the highlights, the tools and the story behind the build.
+// Everything technical lives here, so the part shown first can stay in plain words.
+function details(p) {
+  const lead = tp(p, 'summary') && el('p', { class: 'summary', text: tp(p, 'summary') });
+  const rest = tp(p, 'highlights') ?? [];
+  const tools = stackOf(p);
   const s = tp(p, 'story');
   const beats = s ? ['problem', 'choice', 'result'].filter((k) => s[k]) : [];
-  if (!lead && !rest.length && !beats.length) return null;
+  if (!lead && !rest.length && !beats.length && !tools.length) return null;
   return el(
     'details',
     { class: 'more', ontoggle: (e) => e.currentTarget.open && track(`details/${p.id}`) },
@@ -300,6 +273,7 @@ function details(p, skip, lead = null) {
       { class: 'more-body' },
       lead,
       rest.length ? el('ul', { class: 'bullets' }, rest.map((h) => el('li', { text: h }))) : null,
+      tools.length ? el('div', { class: 'more-stack' }, el('p', { class: 'more-label', text: t('home.stack') }), chips(tools)) : null,
       beats.length ? el('dl', { class: 'story' }, beats.flatMap((k) => [el('dt', { text: t(`story.${k}`) }), el('dd', { text: s[k] })])) : null,
     ),
   );
@@ -310,43 +284,53 @@ function gallery(p) {
   const all = viewable(p);
   const pics = all.filter((m) => !isVideo(m)).slice(0, 4);
   if (!pics.length) return shot(p, 'shot feature-shot');
-  const pic = (m, cls, eager) =>
+  const pic = (m, cls, big) =>
     el(
       'button',
-      { class: `shot ${cls}`, type: 'button', 'aria-label': `${t('img.open')}: ${title(p)}${m.caption ? `, ${capOf(m)}` : ''}`, onclick: () => openViewer(p, all.indexOf(m)) },
-      el('img', { src: m.src, alt: '', loading: eager ? null : 'lazy', decoding: 'async', width: 1440, height: 900 }),
+      { class: `shot ${cls}`, type: 'button', title: t('img.open'), onclick: () => openViewer(p, all.indexOf(m)) },
+      el('img', {
+        src: big ? m.src : smallOf(m.src),
+        srcset: big ? srcsetOf(m.src) : null,
+        sizes: big ? '(max-width: 820px) 100vw, 720px' : null,
+        alt: altOf(p, m),
+        loading: 'lazy',
+        decoding: 'async',
+        width: big ? 1440 : 560,
+        height: big ? 900 : 350,
+        onload: shown,
+        onerror: shown,
+      }),
     );
   const [first, ...rest] = pics;
-  return el('div', { class: 'gallery' }, pic(first, 'gallery-main', false), rest.length ? el('div', { class: `gallery-row n${rest.length}` }, rest.map((m) => pic(m, 'gallery-thumb'))) : null);
+  return el('div', { class: 'gallery' }, pic(first, 'gallery-main', true), rest.length ? el('div', { class: `gallery-row n${rest.length}` }, rest.map((m) => pic(m, 'gallery-thumb', false))) : null);
 }
 
 const capOf = (m) => (typeof m.caption === 'string' ? m.caption : m.caption?.[getLang()] ?? m.caption?.en ?? '');
+// every screenshot says what it shows: "Dark Grill: Kitchen display"
+const altOf = (p, m) => (capOf(m) ? `${title(p)}: ${capOf(m)}` : t('img.shot', { n: viewable(p).indexOf(m) + 1 }) + `, ${title(p)}`);
 
+// A featured project: screenshots on one side; on the other, in plain words, what I did, who it is for and
+// what came of it. The technical story waits behind "How I built it".
 function feature(p, i) {
-  const high = (tp(p, 'highlights') ?? []).slice(0, 2);
+  const brief = tp(p, 'brief') ?? (tp(p, 'highlights') ?? []).slice(0, 3);
   return el(
     'article',
     { class: 'feature', id: p.id, 'aria-labelledby': `${p.id}-title` },
-    el('header', { class: 'feature-head' }, el('span', { class: 'num', text: num(i) }), el('div', {}, el('h3', { id: `${p.id}-title`, text: title(p) }), el('p', { class: 'tagline', text: tp(p, 'tagline') }))),
     gallery(p),
     el(
       'div',
-      { class: 'feature-cols' },
-      high.length ? el('ul', { class: 'bullets' }, high.map((h) => el('li', { text: h }))) : el('div'),
-      el('div', { class: 'feature-side' }, chips(stackOf(p), 8), links(p), details(p, 2, el('p', { class: 'summary', text: tp(p, 'summary') }))),
+      { class: 'feature-text' },
+      el('header', { class: 'feature-head' }, el('span', { class: 'num', text: num(i) }), el('h3', { id: `${p.id}-title`, text: title(p) }), el('p', { class: 'tagline', text: tp(p, 'tagline') })),
+      brief.length ? el('ul', { class: 'bullets' }, brief.map((h) => el('li', { text: h }))) : null,
+      links(p),
+      details(p),
     ),
   );
 }
 
-function row(p, i) {
-  return el(
-    'li',
-    { class: 'row', id: p.id },
-    el('span', { class: 'num', text: num(i) }),
-    shot(p, 'shot row-shot'),
-    el('div', { class: 'row-main' }, el('h4', { text: title(p) }), el('p', { class: 'tagline', text: tp(p, 'tagline') }), links(p), details(p, 0, el('p', { class: 'summary', text: tp(p, 'summary') }))),
-    el('div', { class: 'row-side' }, chips(stackOf(p), 5)),
-  );
+// Every other project: a small card, picture first.
+function card(p) {
+  return el('li', { class: 'card', id: p.id }, shot(p, 'shot card-shot'), el('h4', { text: title(p) }), el('p', { class: 'tagline', text: tp(p, 'tagline') }), links(p), details(p));
 }
 
 function work() {
@@ -356,7 +340,7 @@ function work() {
     t('home.work.sub'),
     el('div', { class: 'features' }, featured.map(feature)),
     others.length ? el('h3', { class: 'sub-head', text: t('home.more.title') }) : null,
-    others.length ? el('ol', { class: 'rows' }, others.map((p, i) => row(p, i + featured.length))) : null,
+    others.length ? el('ul', { class: 'cards' }, others.map(card)) : null,
   );
 }
 
@@ -403,7 +387,7 @@ function skills() {
     el(
       'dl',
       { class: 'skills' },
-      site.about.skills.map((g) => el('div', { class: 'skill-row' }, el('dt', { text: skillLabel(g.label) }), el('dd', {}, chips(g.items)))),
+      (site.about.skillTiers ?? site.about.skills).map((g) => el('div', { class: 'skill-row' }, el('dt', { text: skillLabel(g.label) }), el('dd', {}, chips(g.items)))),
     ),
   );
 }
@@ -505,7 +489,7 @@ function render() {
   footer();
   // the pill menu floats in once the top of the first screen has scrolled away (watch the new one after each render)
   pillWatch.disconnect();
-  pillWatch.observe($('.hero-top'));
+  pillWatch.observe($('.hero')); // the pill comes in only once the whole first screen is gone, so it never covers its buttons
   if ($('#viewer').open) renderViewer();
 }
 
