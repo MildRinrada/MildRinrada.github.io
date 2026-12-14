@@ -28,7 +28,7 @@ export const th = {
 
     education: { degree: 'วิทยาศาสตรบัณฑิต สาขาวิทยาการคอมพิวเตอร์ เกียรตินิยมอันดับ 1 (เกรดเฉลี่ยสะสม 3.56)', school: 'คณะวิทยาศาสตร์ สถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง (สจล.)' },
 
-    skillLabels: { Languages: 'ภาษาเขียนโปรแกรม', Frameworks: 'เฟรมเวิร์ก', 'Data & infra': 'ฐานข้อมูลและโครงสร้างพื้นฐาน', Tools: 'เครื่องมือ', 'Use every day at work': 'ใช้ทุกวันในงาน', 'Built my own projects with': 'เคยใช้ทำโปรเจกต์ของตัวเอง' },
+    skillLabels: { Languages: 'ภาษาเขียนโปรแกรม', Frameworks: 'เฟรมเวิร์ก', 'Data & infra': 'ฐานข้อมูลและโครงสร้างพื้นฐาน', Tools: 'เครื่องมือ', 'At work (Bookdose)': 'ใช้ในงานที่บริษัท (Bookdose)', 'Often in my own projects': 'ใช้บ่อยในโปรเจกต์ของตัวเอง' },
 
     based: 'นนทบุรี',
 

@@ -87,8 +87,8 @@ export const site = {
     ],
     // The home page shows skills in two levels rather than one long list.
     skillTiers: [
-      { label: 'Use every day at work', items: ['PHP', 'Laravel', 'Python', 'Next.js', 'NestJS', 'MySQL', 'Tailwind CSS', 'Docker', 'Git', 'n8n', 'OWASP ZAP'] },
-      { label: 'Built my own projects with', items: ['TypeScript', 'React', 'Node.js', 'Go', 'Gin', 'C#', 'ASP.NET Core', 'Django', 'FastAPI', 'Angular', 'PostgreSQL', 'Redis', 'Nginx'] },
+      { label: 'At work (Bookdose)', items: ['PHP', 'Laravel', 'Python', 'MySQL', 'Tailwind CSS', 'Docker', 'Git', 'n8n', 'OWASP ZAP'] },
+      { label: 'Often in my own projects', items: ['Next.js', 'TypeScript', 'React', 'Node.js', 'NestJS', 'Go', 'Gin', 'C#', 'ASP.NET Core', 'Django', 'FastAPI', 'Angular', 'PostgreSQL', 'Redis', 'Nginx'] },
     ],
   },
 
