@@ -198,8 +198,8 @@ function hero() {
           el(
             'dl',
             { class: 'hero-facts' },
-            job && el('div', {}, el('dt', { text: t('home.fact.now') }), el('dd', { text: `${tp(job, 'tagline')}, ${title(job)} (${t('home.fact.since', { period: since(job) })})` })),
-            edu && el('div', {}, el('dt', { text: t('home.fact.edu') }), el('dd', { text: `${edu.degree}, ${school ? title(school) : edu.school}` })),
+            job && el('div', {}, el('dt', { text: t('home.fact.now') }), el('dd', {}, logo(job, 'fact-logo'), `${tp(job, 'tagline')}, ${title(job)} (${t('home.fact.since', { period: since(job) })})`)),
+            edu && el('div', {}, el('dt', { text: t('home.fact.edu') }), el('dd', {}, logo(school, 'fact-logo'), `${edu.degree}, ${school ? title(school) : edu.school}`)),
           ),
           reachButtons({ resume: true }),
           el('p', { class: 'print-only print-contact', text: reach.join('   |   ') }),
@@ -352,11 +352,14 @@ function openCards() {
 }
 
 // ---------- experience and education ----------
+// The company's or school's own logo (`logo` in data/town.js), next to its name. Decorative: the name is written beside it.
+const logo = (p, cls) => p?.logo && el('img', { class: cls, src: p.logo, width: 160, height: 160, alt: '', loading: 'lazy' });
+
 function entry(p, extra) {
   return el(
     'article',
     { class: 'entry', id: p.id },
-    el('p', { class: 'entry-when' }, el('span', { text: tp(p, 'period') }), tp(p, 'workMode') && el('span', { class: 'muted', text: tp(p, 'workMode') })),
+    el('p', { class: 'entry-when' }, logo(p, 'entry-logo'), el('span', { text: tp(p, 'period') }), tp(p, 'workMode') && el('span', { class: 'muted', text: tp(p, 'workMode') })),
     el(
       'div',
       { class: 'entry-body' },

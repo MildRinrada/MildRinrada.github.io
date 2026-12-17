@@ -99,7 +99,7 @@ export const site = {
   proof: [
     // a name HR knows weighs more than a small number
     { value: 'MRTA', label: 'and 2 more organisations I build systems for at Bookdose: a school and a foundation' },
-    { value: '2', label: 'live demos anyone can open and try: Dark Grill and Happy Paws' },
+    { value: '3', label: 'live demos anyone can open and try: Dark Grill, Happy Paws and Horizon Hotel' },
     { value: '3.56', label: 'GPAX, First Class Honors at KMITL' },
   ],
   // The tall photo in the middle of the home page's first screen, behind which DEVELOPER is set large.
@@ -192,6 +192,7 @@ export const tour = [
   'happy-paws-clinic',
   'customer-service',
   'dark-grill',
+  'horizon-hotel',
   'bookdose',
   'next-lot',
 ];
@@ -202,6 +203,7 @@ export const places = [
     id: 'kmitl',
     kind: 'education',
     icon: 'certificate',
+    logo: 'assets/logos/kmitl.webp', // beside the school on the home page (square, transparent)
     title: 'KMITL',
     tagline: 'B.Sc. Computer Science, First Class Honors',
     period: 'Aug 2020 – May 2024',
@@ -324,6 +326,7 @@ export const places = [
     id: 'bookdose',
     kind: 'work',
     icon: 'building',
+    logo: 'assets/logos/bookdose.webp', // beside the job on the home page (square)
     title: 'Bookdose Co., Ltd.',
     short: 'Bookdose',
     tagline: 'Full-Stack Developer',
@@ -824,5 +827,49 @@ export const places = [
         ][i],
       })),
     },
+  },
+  {
+    // Written from C:\My Project\Horizon-Hotel-Resort (README, docs/roadmap.md, docs/features) and the static demo
+    // in C:\My Project\Horizon-Hotel-And-Resort-Web-Demo. Screenshots taken from the live demo at 1440 × 900.
+    // Not in the 3D town (no `at`): it shows on the home page only.
+    id: 'horizon-hotel',
+    kind: 'project',
+    icon: 'building_multiple',
+    title: 'Horizon Hotel & Resort',
+    short: 'Horizon Hotel',
+    tagline: 'Hotel website with its own booking engine and back office',
+    brief: [
+      'Designed and built on my own, end to end: a hotel website in Thai and English, a booking engine from search to cancellation, and a back office for the front desk.',
+      'Made for hotels and resorts that want direct bookings: guests book in four steps, and the hotel sees occupancy, rates and the room chart in one place.',
+      'The last room can only be sold once: of 50 requests for it at the same moment, exactly one succeeds. The live demo can be tried end to end in the browser.',
+    ],
+    cv: 'A hotel website with its own booking engine: guest pages in Thai and English, four-step booking with 15-minute room holds, and a back office with occupancy, ADR and RevPAR, bulk rate edits and a room chart that suggests room moves.',
+    category: 'Full-stack project (demo)',
+    status: 'live',
+    statusNote: 'The public demo runs on Vercel',
+    summary:
+      'A website and booking engine for a fictional resort in Krabi. Guests search, pick a room and a rate, add extras, enter their details and pay in test mode, then open or cancel the booking later with its code. Behind it, a back office shows tonight’s occupancy, ADR and RevPAR, a 30-day forecast, reservations, rates and availability, a room chart and the OTA channels. Next.js on the front, a FastAPI service behind it, and the API contract written first in OpenAPI.',
+    highlights: [
+      'Guests: every hotel page in Thai and English, a search bar, booking in four steps (room and rate, extras, guest details, payment), a confirmation page, and Manage booking to view or cancel, with the refund shown before cancelling.',
+      'Prices are worked out on the server only, in satang, with the 10% service charge and 7% VAT applied in a fixed order. The browser sends codes and choices, never a price or a total.',
+      'Rooms are held for 15 minutes under one lock across every night of the stay, so the last room cannot be double-booked: 50 requests at once, one booking.',
+      'Sold-out dates suggest the nearest free dates for the same number of nights, and “3 rooms left” comes from real inventory, not a sales line.',
+      'Back office: tonight’s occupancy, ADR and RevPAR against last month, a 30-day occupancy forecast with a range, reservations, bulk rate and availability edits with a preview, a room chart that suggests up to three room moves to open the longest free stay, and channel sync with Booking.com, Agoda and Expedia (simulated).',
+      'Contract first: the API is described in OpenAPI 3.1, the website’s TypeScript types are generated from it, and pytest checks that the API still matches it.',
+      'The public demo is a snapshot of the real site: a script books every room and rate against the API and records the answers, and a small runtime in the browser stands in for the server.',
+    ],
+    layers: [
+      { kind: 'frontend', items: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4'] },
+      { kind: 'backend', items: ['Python 3.12', 'FastAPI', 'OpenAPI 3.1', 'pytest'] },
+      { kind: 'infra', items: ['Vercel', 'Recorded API responses (demo)'] },
+      { kind: 'data', items: ['In-memory data, reseeded daily'] },
+    ],
+    links: { live: 'https://horizon-hotel-and-resort-web-demo.vercel.app/' }, // no code link, as with Dark Grill
+    media: shots('horizon-hotel', [
+      { en: 'Home page with the search bar', th: 'หน้าแรกพร้อมแถบค้นหาห้องว่าง' },
+      { en: 'Booking step 1: choose a room and rate', th: 'ขั้นที่ 1 ของการจอง: เลือกห้องและเรต' },
+      { en: 'Room chart in the back office', th: 'ผังห้องพักในระบบหลังบ้าน' },
+      { en: 'Back-office dashboard', th: 'แดชบอร์ดหลังบ้าน' },
+    ]),
   },
 ];

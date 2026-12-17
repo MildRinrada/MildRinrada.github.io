@@ -430,6 +430,17 @@ button {
   font-weight: 500;
 }
 
+/* the company's and the school's logos, at the size of a capital letter pair */
+.fact-logo {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  margin-right: 8px;
+  vertical-align: -6px;
+  border-radius: 4px;
+  object-fit: contain;
+}
+
 /* The introduction photo: a portrait beside the name, not a poster behind it, cropped close to the face and
    the white collar. The page takes its red and gold from the gown, so the photo belongs rather than shouts. */
 .hero-portrait {
@@ -830,6 +841,14 @@ html[lang='th'] .sub-head {
 
 .entry-when .muted {
   font: 600 15px/1.4 var(--font);
+}
+
+.entry-logo {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  object-fit: contain;
 }
 
 .entry-body {
