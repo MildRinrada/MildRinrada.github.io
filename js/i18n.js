@@ -325,7 +325,6 @@ const UI = {
     'home.town.body': 'Every building is one of these projects: switch on Blueprint to see its stack floor by floor. Built with three.js and no framework. Best on a laptop.',
     'home.town.button': 'Enter the 3D town',
     'home.footer': 'Built from one data file, in Thai and English.',
-    'home.source': 'Source on GitHub',
     'home.viewer': 'Screenshots of {title}',
   },
   th: {
@@ -648,7 +647,6 @@ const UI = {
     'home.town.body': 'ตึกแต่ละหลังคือผลงานหนึ่งชิ้น เปิดโหมดพิมพ์เขียวเพื่อดู stack ทีละชั้น เมืองนี้เขียนด้วย three.js โดยไม่ใช้ framework ดูบนคอมพิวเตอร์จะดีที่สุด',
     'home.town.button': 'เข้าไปในเมือง 3D',
     'home.footer': 'สร้างจากไฟล์ข้อมูลไฟล์เดียว มีทั้งภาษาไทยและอังกฤษ',
-    'home.source': 'ดูโค้ดบน GitHub',
     'home.viewer': 'ภาพของ {title}',
   },
 };

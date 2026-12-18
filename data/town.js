@@ -99,7 +99,7 @@ export const site = {
   proof: [
     // a name HR knows weighs more than a small number
     { value: 'MRTA', label: 'and 2 more organisations I build systems for at Bookdose: a school and a foundation' },
-    { value: '3', label: 'live demos anyone can open and try: Dark Grill, Happy Paws and Horizon Hotel' },
+    { value: '5', label: 'live demos anyone can open and try: Dark Grill, Happy Paws, Horizon Hotel, LearnDeck and SAENG COFFEE' },
     { value: '3.56', label: 'GPAX, First Class Honors at KMITL' },
   ],
   // The tall photo in the middle of the home page's first screen, behind which DEVELOPER is set large.
@@ -193,6 +193,8 @@ export const tour = [
   'customer-service',
   'dark-grill',
   'horizon-hotel',
+  'learndeck',
+  'saeng-coffee',
   'bookdose',
   'next-lot',
 ];
@@ -857,6 +859,7 @@ export const places = [
       'Back office: tonight’s occupancy, ADR and RevPAR against last month, a 30-day occupancy forecast with a range, reservations, bulk rate and availability edits with a preview, a room chart that suggests up to three room moves to open the longest free stay, and channel sync with Booking.com, Agoda and Expedia (simulated).',
       'Contract first: the API is described in OpenAPI 3.1, the website’s TypeScript types are generated from it, and pytest checks that the API still matches it.',
       'The public demo is a snapshot of the real site: a script books every room and rate against the API and records the answers, and a small runtime in the browser stands in for the server.',
+      'The illustrations in the demo, such as the room and resort photos, were generated with ChatGPT.',
     ],
     layers: [
       { kind: 'frontend', items: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4'] },
@@ -870,6 +873,92 @@ export const places = [
       { en: 'Booking step 1: choose a room and rate', th: 'ขั้นที่ 1 ของการจอง: เลือกห้องและเรต' },
       { en: 'Room chart in the back office', th: 'ผังห้องพักในระบบหลังบ้าน' },
       { en: 'Back-office dashboard', th: 'แดชบอร์ดหลังบ้าน' },
+    ]),
+  },
+  {
+    // Written from C:\My Project\LearnDeck-Tutor-Online (README, docs/features) and the static demo in
+    // C:\My Project\LearnDeck-Tutor-Online-Web-Demo. Screenshots taken from the live demo at 1440 × 900.
+    // Not in the 3D town (no `at`): it shows on the home page only.
+    id: 'learndeck',
+    kind: 'project',
+    icon: 'video',
+    title: 'LearnDeck',
+    tagline: 'Online video courses for Thai students, with tutors on hand',
+    brief: [
+      'Designed and built on my own, end to end: a Thai video-course website, a classroom that remembers where each student stopped, and a back office for sales, refunds and coupons.',
+      'Made for tutors who sell courses one by one in chat: students watch free trial clips without signing up, buy a course themselves, and parents of students under 20 consent by email.',
+      'The live demo runs the real services and API route handlers in the browser on PGlite, a PostgreSQL build for the browser, with a switch to try it as a student, a tutor or an admin.',
+    ],
+    cv: 'A Thai online video-course platform: free trial clips, single-course checkout with coupons and refunds, resume on any device, end-of-lesson quizzes with spaced review, questions to the tutor from a moment in the clip, and parental consent for learners under 20.',
+    category: 'Full-stack project (demo)',
+    status: 'live',
+    statusNote: 'The public demo runs on Vercel',
+    summary:
+      'A video-course website for Thai students from upper primary to university entrance. Visitors watch trial clips without an account, find a course by subject and level, and buy it on its own, with a coupon if they have one. In the classroom the video resumes where it stopped on any device, each lesson ends with a quiz, and missed questions come back later in Leitner boxes. Students ask the tutor from the exact second that confused them. Five roles share one system: guest, student, parent, tutor and admin.',
+    highlights: [
+      'Learners: free trial clips with chapters and questions inside the clip, course search with the filters kept in the URL, a 30-second course finder, single-course checkout, My courses, and a player that resumes on any device.',
+      'Learning that sticks: end-of-lesson quizzes, spaced review in Leitner boxes, and a question to the tutor pinned to the second in the clip, with personal details masked.',
+      'Parents: a learner under 20 needs consent through a link in an email, and a parent can approve an order or pay for it.',
+      'Back office: tasks waiting, sales and charts, learners at risk of dropping out, a sales report, refunds (full or pro rata), coupons and promo links, review checks, user roles, 19 settings with their history, and an audit log of who did what.',
+      'Video, email and payment sit behind one interface each, with local stand-ins for now, ready to switch to Cloudflare Stream, Amazon SES and Stripe without touching the services.',
+      'Every figure on the website comes from the database, never typed in by hand.',
+      'The public demo is the real app, not a recording: the same services and route handlers run in the browser on PGlite, and what a visitor does is kept in IndexedDB until they reset the demo.',
+    ],
+    layers: [
+      { kind: 'frontend', items: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4'] },
+      { kind: 'backend', items: ['Next.js route handlers', 'Zod 4', 'Prisma 7', 'Vitest'] },
+      { kind: 'infra', items: ['Docker', 'Vercel'] },
+      { kind: 'data', items: ['PostgreSQL 16', 'PGlite and IndexedDB (demo)'] },
+    ],
+    links: { live: 'https://learndeck-tutor-online-web-demo.vercel.app/' }, // no code link, as with Horizon
+    media: shots('learndeck', [
+      { en: 'Home page with the course search', th: 'หน้าแรกพร้อมช่องค้นหาคอร์ส' },
+      { en: 'All courses, filtered by subject and level', th: 'คอร์สทั้งหมด กรองตามวิชาและระดับชั้น' },
+      { en: 'Classroom with the lesson list', th: 'ห้องเรียนพร้อมรายการบทเรียน' },
+      { en: 'Admin dashboard', th: 'แดชบอร์ดหลังบ้านแอดมิน' },
+    ]),
+  },
+  {
+    // Written from C:\My Project\Saeng-Coffee-Cafe (DESIGN-1-saeng-brand.md, CLAUDE.md) and the static demo in
+    // C:\My Project\Saeng-Coffee-Cafe-Web-Demo. Screenshots taken from the live demo at 1440 × 900.
+    // Not in the 3D town (no `at`): it shows on the home page only.
+    id: 'saeng-coffee',
+    kind: 'project',
+    icon: 'food',
+    title: 'SAENG COFFEE',
+    tagline: 'Cafe website with a photo menu, live opening hours and a back office',
+    brief: [
+      'Designed and built on my own, end to end: a cafe brand website with a photo menu, opening hours and ordering links, and a back office where the owner and staff keep it up to date.',
+      'Made for cafe owners whose customers check the menu and hours before they leave home: no PDF menu, and the page says whether the cafe is open right now.',
+      'Staff mark a dish sold out with one tap on a phone, and the website shows it within seconds. The live demo shows the public website.',
+    ],
+    cv: 'A cafe brand website with a back office: a photo menu by category with sold-out tags, open or closed status in Bangkok time with special days, ordering through LINE, GrabFood or LINE MAN, and owner and staff roles with an audit log.',
+    category: 'Full-stack project (demo)',
+    status: 'live',
+    statusNote: 'The public demo runs on Vercel',
+    summary:
+      'A website for a fictional specialty cafe in Thonglor, Bangkok. Visitors see the menu as a web page with a photo of every item, read the story and the beans behind the coffee, check the opening hours and whether the cafe is open now, and order through the channels the cafe uses. Behind it, the owner edits the menu, prices, photos, hours, special days and page text, and staff switch dishes to sold out from their phones.',
+    highlights: [
+      'Visitors: a menu page by category with a photo, price and food tags on every item and a "sold out today" tag, the story and bean profiles, a visit page with daily hours, special days, a map and directions, and an order page that shows only the channels the cafe has turned on.',
+      'Open or closed is worked out in Bangkok time in the browser, so the pages stay static; a closing time at or before opening means past midnight, and special days override the weekly hours.',
+      'Back office in Thai: menu items with drag-to-reorder and photo upload, categories, cafe details, hours and special days, page text with a rich-text editor, bean profiles, announcement banners, newsletter sign-ups with CSV export, users and an audit log.',
+      'Two roles: the owner manages everything, staff can only open the dashboard, the sold-out switches and announcements. Every change is written to the audit log.',
+      'A dish marked "sold out for today" comes back by itself at midnight, and a change in the back office clears the page cache so the website updates within seconds.',
+      'Data and look are kept apart (enforced by ESLint rules), so the same core can be reused with a new theme for the next cafe; every customer-facing field is stored in Thai and English.',
+      'The illustrations in the demo, such as the coffee, cafe and barista photos, were generated with ChatGPT.',
+    ],
+    layers: [
+      { kind: 'frontend', items: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'shadcn/ui'] },
+      { kind: 'backend', items: ['Server actions', 'Better Auth', 'Zod 4', 'Drizzle ORM', 'Vitest', 'Playwright'] },
+      { kind: 'infra', items: ['Docker', 'Vercel', 'Vercel Blob'] },
+      { kind: 'data', items: ['PostgreSQL'] },
+    ],
+    links: { live: 'https://saeng-coffee-cafe-web-demo.vercel.app/' }, // no code link, as with Horizon
+    media: shots('saeng-coffee', [
+      { en: 'Home page with the open-now status', th: 'หน้าแรกพร้อมสถานะร้านเปิดอยู่' },
+      { en: 'Menu by category, with photos and prices', th: 'เมนูแยกหมวด พร้อมรูปและราคา' },
+      { en: 'The cafe and its details', th: 'บรรยากาศร้านและข้อมูลร้าน' },
+      { en: 'Visit page with hours and a map', th: 'หน้าการเดินทาง เวลาเปิด และแผนที่' },
     ]),
   },
 ];

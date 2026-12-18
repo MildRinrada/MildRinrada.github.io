@@ -994,11 +994,6 @@ html[lang='th'] .sub-head {
   gap: 8px 24px;
 }
 
-.foot .link {
-  color: #fff;
-  font-size: 15px;
-}
-
 .noscript {
   padding: 64px var(--pad);
 }

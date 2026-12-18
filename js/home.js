@@ -436,7 +436,6 @@ function contact() {
 function footer() {
   $('.foot-inner').replaceChildren(
     el('p', { text: `© ${new Date().getFullYear()} ${site.name} (${site.nickname}). ${t('home.footer')}` }),
-    el('a', { class: 'link', href: `${site.github.replace(/\/$/, '')}/MildRinrada.github.io`, ...out, text: t('home.source') }),
   );
 }
 
