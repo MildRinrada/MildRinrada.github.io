@@ -868,7 +868,7 @@ export const places = [
       { kind: 'infra', items: ['Vercel', 'Recorded API responses (demo)'] },
       { kind: 'data', items: ['In-memory data, reseeded daily'] },
     ],
-    links: { live: 'https://horizon-hotel-and-resort-web-demo.vercel.app/' }, // no code link
+    links: { live: 'https://horizon-hotel-and-resort-web-demo.vercel.app/', repo: 'https://github.com/MildRinrada/Horizon-Hotel-Resort-Demo' }, // the portfolio copy of the code, some features cut
     media: shots('horizon-hotel', [
       { en: 'Home page with the search bar', th: 'หน้าแรกพร้อมแถบค้นหาห้องว่าง' },
       { en: 'Booking step 1: choose a room and rate', th: 'ขั้นที่ 1 ของการจอง: เลือกห้องและเรต' },
