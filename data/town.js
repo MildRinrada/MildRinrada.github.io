@@ -99,7 +99,7 @@ export const site = {
   proof: [
     // a name HR knows weighs more than a small number
     { value: 'MRTA', label: 'and 2 more organisations I build systems for at Bookdose: a school and a foundation' },
-    { value: '5', label: 'live demos anyone can open and try: Dark Grill, Happy Paws, Horizon Hotel, LearnDeck and SAENG COFFEE' },
+    { value: '6', label: 'live demos anyone can open and try: Dark Grill, Happy Paws, Horizon Hotel, LearnDeck, SAENG COFFEE and HOM COFFEE' },
     { value: '3.56', label: 'GPAX, First Class Honors at KMITL' },
   ],
   // The tall photo in the middle of the home page's first screen, behind which DEVELOPER is set large.
@@ -195,6 +195,7 @@ export const tour = [
   'horizon-hotel',
   'learndeck',
   'saeng-coffee',
+  'hom-coffee',
   'bookdose',
   'next-lot',
 ];
@@ -959,6 +960,50 @@ export const places = [
       { en: 'Menu by category, with photos and prices', th: 'เมนูแยกหมวด พร้อมรูปและราคา' },
       { en: 'The cafe and its details', th: 'บรรยากาศร้านและข้อมูลร้าน' },
       { en: 'Visit page with hours and a map', th: 'หน้าการเดินทาง เวลาเปิด และแผนที่' },
+    ]),
+  },
+  {
+    // Written from C:\My Project\HOM-Coffee-Cafe (README, docs/features) and the static demo in
+    // C:\My Project\HOM-Coffee-Web-Demo. Screenshots taken from the live demo at 1440 × 900.
+    // Not in the 3D town (no `at`): it shows on the home page only.
+    id: 'hom-coffee',
+    kind: 'project',
+    icon: 'food',
+    title: 'HOM COFFEE',
+    tagline: 'Order-ahead website for a coffee roaster, in Thai and English',
+    brief: [
+      'Designed and built on my own, end to end: the second cafe website on the same core as SAENG COFFEE, this time made for ordering ahead, in Thai and English.',
+      'Made for cafes whose customers want their drink ready when they walk in: pick a drink, choose size, milk and sweetness, and see the total before paying.',
+      'The cart total is worked out on the server from the database, never taken from the phone. The live demo lets you build a cart; checkout and payment are the next stage.',
+    ],
+    cv: 'An order-ahead website for a coffee roaster in Thai and English: a menu with a drink option sheet (size, milk, sweetness, extra shot), a cart priced on the server, a beans page with roast dates and stock, review rules with no made-up scores, and a back office shared with SAENG COFFEE.',
+    category: 'Full-stack project (demo)',
+    status: 'live',
+    statusNote: 'The public demo runs on Vercel',
+    summary:
+      'A website for a fictional coffee roaster in Ari, Bangkok, built as the second version of the SAENG COFFEE system. Visitors switch between Thai and English, choose drinks with their options, keep a cart, read about the single-origin beans from Chiang Rai, Nan and Chiang Mai with their roast dates, and find the cafe. Behind it, the owner and staff run the menu, sold-out switches, announcements, beans and page text in a Thai back office.',
+    highlights: [
+      'Visitors: every page in Thai (/th) and English (/en), first visit sent to the browser’s language and remembered after a switch; a menu by category with food tags and live sold-out tags; and an option sheet for size, milk, sweetness, an extra shot and a note.',
+      'The cart lives in the browser, but its prices are always worked out on the server by calculateCart() from the database, in satang, with checks for sold-out items, wrong options and per-order limits.',
+      'Beans page: bag prices, bags left, roast level, tasting notes and the roast date, with "3 days fresh" counted in the browser in Bangkok time so the pages stay static.',
+      'Reviews follow fixed rules: only reviews with the customer’s permission, initials instead of photos, no typed-in average or count, and every sample review labelled "Sample".',
+      'Newsletter sign-up with double opt-in and PDPA consent, and a privacy page in both languages.',
+      'The core (data and logic) is kept apart from the theme by ESLint rules, which is how the SAENG COFFEE core was reused with a new look; every customer-facing field is stored in Thai and English.',
+      'The illustrations in the demo, such as the drinks, bean bags and cafe photos, were generated with ChatGPT.',
+    ],
+    layers: [
+      { kind: 'frontend', items: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'next-intl', 'Zustand'] },
+      { kind: 'backend', items: ['Server actions', 'Better Auth', 'Zod 4', 'Drizzle ORM', 'Vitest', 'Playwright'] },
+      { kind: 'infra', items: ['Docker', 'Vercel', 'Vercel Blob'] },
+      { kind: 'data', items: ['PostgreSQL'] },
+    ],
+    links: { live: 'https://hom-coffee-cafe-web-demo.vercel.app/' }, // no code link: the owner asked for none on HOM
+    media: shots('hom-coffee', [
+      { en: 'Home page in Thai', th: 'หน้าแรกภาษาไทย' },
+      { en: 'Menu with photos and prices', th: 'เมนูพร้อมรูปและราคา' },
+      { en: 'Choosing size, milk and sweetness', th: 'เลือกขนาด นม และความหวาน' },
+      { en: 'The cart with its total', th: 'ตะกร้าพร้อมยอดรวม' },
+      { en: 'Beans with roast dates and bags left', th: 'เมล็ดกาแฟ พร้อมวันคั่วและจำนวนถุงที่เหลือ' },
     ]),
   },
 ];

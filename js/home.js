@@ -5,6 +5,8 @@
 import { site, places as allPlaces, tour } from '../data/town.js';
 import { t, tp, ts, skillLabel, getLang, setLangValue } from './i18n.js';
 import { initAnalytics, track } from './analytics.js';
+import { SKILLS, evidence } from './skills.js';
+import { th as TH } from '../data/town.th.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -331,6 +333,144 @@ function card(p) {
   return el('li', { class: 'card', id: p.id }, shot(p, 'shot card-shot'), el('h4', { text: title(p) }), el('p', { class: 'tagline', text: tp(p, 'tagline') }), links(p), details(p));
 }
 
+// ---------- searching "More projects" ----------
+// HR types a skill, a tool or a job title. A card matches on its own words in English and Thai, on the skills
+// js/skills.js credits it with (so "golang", "nodejs", "postgres" or ".NET" find the right cards), on the job
+// titles those skills add up to, and on an optional `tags: [...]` list in data/town.js. None of it is shown.
+const ROLE_WORDS = [
+  { role: 'fullstack', words: ['full stack', 'fullstack', 'full-stack', 'ฟูลสแตก', 'ฟูลสแต็ก', 'ฟูลสแตค'] },
+  { role: 'frontend', words: ['front end', 'frontend', 'front-end', 'ฟรอนต์เอนด์', 'ฟรอนท์เอนด์', 'ฟร้อนเอนด์', 'หน้าบ้าน'], skills: ['React', 'Next.js', 'Angular', 'Vue', 'Tailwind CSS', 'Bootstrap', 'HTML & CSS'] },
+  { role: 'backend', words: ['back end', 'backend', 'back-end', 'แบ็กเอนด์', 'แบ็คเอนด์', 'แบคเอนด์', 'หลังบ้าน'], skills: ['Node.js', 'NestJS', 'Express', 'Django', 'FastAPI', 'Flask', 'ASP.NET / .NET', 'Laravel', 'Spring Boot', 'Go', 'PHP'] },
+  { role: 'ai', words: ['machine learning', 'ปัญญาประดิษฐ์', 'แมชชีนเลิร์นนิง', 'เอไอ', 'ai', 'ml', 'llm', 'nlp'], skills: ['Machine learning / NLP', 'AI / LLM', 'Chatbots / NLU'] },
+  { role: 'security', words: ['cyber security', 'cybersecurity', 'security', 'appsec', 'pentest', 'ความปลอดภัย', 'ไซเบอร์'], skills: ['Web security / OWASP', 'Auth (JWT / OAuth / 2FA)'] },
+  { role: 'mobile', words: ['mobile', 'android', 'ios', 'แอปมือถือ', 'โมบาย'], skills: ['React Native', 'Flutter', 'Kotlin', 'Swift'] },
+  { role: 'devops', words: ['devops', 'infrastructure', 'ดีพลอย'], skills: ['Docker', 'Kubernetes', 'Nginx', 'CI/CD', 'Cloud (AWS / GCP / Azure)', 'Linux'] },
+  { role: 'database', words: ['database', 'ฐานข้อมูล'], skills: ['SQL', 'PostgreSQL', 'MySQL', 'SQLite', 'MongoDB', 'Redis'] },
+];
+// a project built with these uses JavaScript, even when its stack names only the framework
+const MEANS_JS = /^(typescript|react|next\.?js|angular|vue|node|nestjs|express|socket\.io|vite)/i;
+const SEARCH_KEYS = ['title', 'short', 'tagline', 'summary', 'highlights', 'brief', 'story', 'layers', 'tags'];
+const skillByName = new Map(SKILLS.map((s) => [s.name, s]));
+const fold = (s) => s.toLowerCase().normalize('NFC').replace(/[\s.,:;!?'"“”()\-–/]+/g, '');
+const strings = (v) => (typeof v === 'string' ? [v] : Array.isArray(v) ? v.flatMap(strings) : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : []);
+const searchIndex = new Map(
+  projects.map((p) => {
+    const raw = SEARCH_KEYS.flatMap((k) => [...strings(p[k]), ...strings(TH.places?.[p.id]?.[k])]).join('\n');
+    return [p.id, { raw, folded: fold(raw), js: stackOf(p).some((x) => MEANS_JS.test(x)) }];
+  }),
+);
+const skillOf = new Map(SKILLS.map((s) => [s, new Set(evidence(s, projects, site).ids)]));
+const hasSkill = (p, s) => skillOf.get(s)?.has(p.id) || s.find.test(searchIndex.get(p.id).raw) || (s.name === 'JavaScript' && searchIndex.get(p.id).js);
+const hasRole = (p, r) =>
+  r.role === 'fullstack'
+    ? ['frontend', 'backend'].every((x) => hasRole(p, ROLE_WORDS.find((w) => w.role === x)))
+    : r.skills.some((n) => skillByName.has(n) && hasSkill(p, skillByName.get(n)));
+
+// "backend nodejs postgres" → three things every card must have. Job titles first, then skills (by the same
+// patterns the JD matcher uses), then whatever words are left, matched against the card's own text.
+const wordRe = (w, flags = '') => new RegExp(`(?<![a-z])${w.replace(/[-]/g, '\\-')}(?![a-z])`, flags);
+const blank = (s, i, len) => s.slice(0, i) + ' '.repeat(len) + s.slice(i + len);
+
+function parseQuery(q) {
+  let rest = ` ${q.toLowerCase()} `;
+  const need = [];
+  for (const r of ROLE_WORDS) {
+    for (const w of r.words) {
+      const latin = /^[a-z]/.test(w);
+      const at = latin ? rest.search(wordRe(w)) : rest.indexOf(w);
+      if (at < 0) continue;
+      // any spelling of the title counts in the card's text, so "front-end" and "frontend" find the same cards
+      const inText = (p) => r.words.some((x) => (/^[a-z]/.test(x) ? wordRe(x, 'i').test(searchIndex.get(p.id).raw) : searchIndex.get(p.id).folded.includes(fold(x))));
+      need.push((p) => hasRole(p, r) || inText(p));
+      rest = blank(rest, at, w.length);
+      break;
+    }
+  }
+  // Skills, longest match first, so "next.js" is Next.js and not JavaScript, and "node.js" is Node.js.
+  // "go" typed in lower case still means the language, which the JD pattern only takes capitalised.
+  const cased = rest.replace(/(?<![a-z])go(?![a-z])/g, 'Go');
+  const hits = SKILLS.map((s) => {
+    const m = s.find.exec(cased);
+    const at = m ? m.index + m[0].search(/\S/) : -1;
+    return m && { s, at, len: m[0].trim().length };
+  })
+    .filter(Boolean)
+    .sort((a, b) => b.len - a.len);
+  const taken = [];
+  for (const h of hits) {
+    if (taken.some((x) => h.at < x.at + x.len && x.at < h.at + h.len)) continue;
+    taken.push(h);
+    need.push((p) => hasSkill(p, h.s));
+  }
+  for (const h of taken) rest = blank(rest, h.at, h.len);
+  for (const w of rest.split(/[\s,]+/).map(fold).filter(Boolean)) need.push((p) => searchIndex.get(p.id).folded.includes(w));
+  return need;
+}
+
+let moreQuery = ''; // kept across a language switch, which redraws the page
+
+function searchMore() {
+  const input = $('#more-q');
+  if (!input) return;
+  moreQuery = input.value;
+  const typed = moreQuery.trim();
+  const need = typed ? parseQuery(typed) : [];
+  const fits = (p) => need.every((f) => f(p));
+  if (typed && !$('#more-cards')?.classList.contains('is-open')) openCards();
+  let n = 0;
+  for (const p of others) {
+    const li = document.getElementById(p.id);
+    const ok = fits(p);
+    if (li) li.hidden = !ok;
+    if (ok) n += 1;
+  }
+  $('.more-clear').hidden = !typed;
+  $('.more-count').textContent = typed ? (n ? t('home.more.count', { n, total: others.length }) : t('home.more.none', { q: typed })) : '';
+  // HR who search "React" should also hear about the featured projects above that use it
+  const also = typed ? featured.filter(fits) : [];
+  $('.more-also').replaceChildren(...(also.length ? [t('home.more.also'), ' ', ...also.flatMap((p, i) => [i ? ', ' : '', el('a', { href: `#${p.id}`, text: title(p) })])] : []));
+}
+
+function moreSearchBox() {
+  let counted = false;
+  return el(
+    'div',
+    { class: 'more-search', role: 'search' },
+    el('label', { class: 'sr-only', for: 'more-q', text: t('home.more.search') }),
+    el('img', { class: 'more-search-ic', src: 'assets/icons/search.svg', alt: '', width: 20, height: 20 }),
+    el('input', {
+      id: 'more-q',
+      type: 'search',
+      value: moreQuery,
+      placeholder: t('home.more.placeholder'),
+      autocomplete: 'off',
+      enterkeyhint: 'search',
+      oninput: () => {
+        searchMore();
+        if (!counted) (counted = true), track('more/search'); // only that the box was used, never what was typed
+      },
+      onkeydown: (e) => {
+        if (e.key === 'Escape' && e.currentTarget.value) {
+          e.currentTarget.value = '';
+          searchMore();
+        }
+      },
+    }),
+    el('button', {
+      class: 'more-clear',
+      type: 'button',
+      hidden: true,
+      'aria-label': t('home.more.clear'),
+      text: '×',
+      onclick: () => {
+        $('#more-q').value = '';
+        searchMore();
+        $('#more-q').focus();
+      },
+    }),
+  );
+}
+
 function work() {
   return section(
     'work',
@@ -338,6 +478,9 @@ function work() {
     t('home.work.sub'),
     el('div', { class: 'features' }, featured.map(feature)),
     others.length ? el('h3', { class: 'sub-head', text: t('home.more.title') }) : null,
+    others.length ? moreSearchBox() : null,
+    others.length ? el('p', { class: 'more-count', role: 'status' }) : null,
+    others.length ? el('p', { class: 'more-also' }) : null,
     // On a phone the other projects wait behind one button, so the page reaches Experience in a few swipes.
     // The button is hidden on wider screens, where the cards are always shown.
     others.length ? el('button', { class: 'btn btn-line more-toggle', type: 'button', 'aria-controls': 'more-cards', 'aria-expanded': 'false', text: t('home.more.show', { n: others.length }), onclick: openCards }) : null,
@@ -495,6 +638,7 @@ function render() {
   for (const node of $$('[data-i18n-aria]')) node.setAttribute('aria-label', t(node.dataset.i18nAria));
   $('.pill-cv').replaceChildren(resumeButton('btn btn-solid btn-sm'));
   $('#main').replaceChildren(...[hero(), fit(), work(), experience(), skills(), contact()].filter(Boolean));
+  if (moreQuery.trim()) searchMore(); // a language switch keeps what was typed in the project search
   footer();
   // the pill menu floats in once the top of the first screen has scrolled away (watch the new one after each render)
   pillWatch.disconnect();

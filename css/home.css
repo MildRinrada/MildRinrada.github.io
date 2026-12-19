@@ -768,6 +768,86 @@ html[lang='th'] .sub-head {
   display: none;
 }
 
+/* ---------- search over "More projects": by skill, tool or job title ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.more-search {
+  position: relative;
+  max-width: 560px;
+  margin-top: 20px;
+}
+
+.more-search-ic {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  translate: 0 -50%;
+  pointer-events: none;
+}
+
+#more-q {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 48px 0 46px;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+  font: 400 16px/1.4 var(--font);
+}
+
+#more-q::placeholder {
+  color: var(--ink-2);
+}
+
+#more-q::-webkit-search-cancel-button {
+  display: none;
+}
+
+.more-clear {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  width: 44px;
+  height: 44px;
+  translate: 0 -50%;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--ink);
+  font: 400 26px/1 var(--font);
+  cursor: pointer;
+}
+
+.more-clear[hidden],
+.card[hidden] {
+  display: none;
+}
+
+.more-count,
+.more-also {
+  margin-top: 12px;
+  color: var(--ink-2);
+  font-size: 16px;
+}
+
+.more-count:empty,
+.more-also:empty {
+  display: none;
+}
+
+.more-also a {
+  color: var(--ink);
+  font-weight: 600;
+}
+
 .is-target {
   outline: 2px solid var(--ink);
   outline-offset: 8px;

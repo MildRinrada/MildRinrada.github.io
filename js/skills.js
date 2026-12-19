@@ -49,7 +49,7 @@ export const SKILLS = [
   { name: 'ORM', find: /\borm\b|\bprisma\b|\bsqlalchemy\b|\bentity framework\b|\bef core\b|\bgorm\b/i, have: /prisma|gorm|ef core|sqlalchemy/i },
   { name: 'Background jobs & queues', find: /\bcelery\b|\bbullmq\b|\bjob queues?\b|\bmessage queues?\b|\bbackground (?:jobs?|tasks?)\b/i, have: /celery|bullmq/i },
   { name: 'Kafka / RabbitMQ', find: /\bkafka\b|\brabbitmq\b/i, have: /kafka|rabbitmq/i },
-  { name: 'Testing', find: /\bunit tests?\b|\btesting\b|\bjest\b|\bpytest\b|\btdd\b|\bautomated tests?\b/i, have: /^(jest|pytest)/i, places: ['happy-paws-clinic', 'customer-service', 'learndeck', 'saeng-coffee'] },
+  { name: 'Testing', find: /\bunit tests?\b|\btesting\b|\bjest\b|\bpytest\b|\btdd\b|\bautomated tests?\b/i, have: /^(jest|pytest)/i, places: ['happy-paws-clinic', 'customer-service', 'learndeck', 'saeng-coffee', 'hom-coffee'] },
 
   // data
   { name: 'PostgreSQL', find: /\bpostgres(?:ql)?\b/i, have: /^postgres/i },
