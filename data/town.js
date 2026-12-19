@@ -23,7 +23,7 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/rinrada-laiad-375b95282/',
   // The CV as a PDF, English only and one A4 page. It is printed from cv.html, which reads this file: after
   // changing anything here, run  node tools/make-cv.mjs  to print it again. Empty = the buttons print the page instead.
-  resume: 'assets/resume.pdf',
+  resume: 'assets/Rinrada-Laiad-Resume.pdf',
   // The projects on the CV, in order, each with its one-line `cv` text (below).
   cvProjects: ['customer-service', 'mrta-learning-center', 'happy-paws-clinic', 'securesight'],
   // What only the CV shows. phone: printed first in the contact line when set, e.g. '08x-xxx-xxxx'. The CV PDF is

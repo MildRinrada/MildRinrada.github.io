@@ -1,4 +1,4 @@
-// Prints cv.html to assets/resume.pdf (English, one A4 page) with headless Chrome or Edge.
+// Prints cv.html to assets/Rinrada-Laiad-Resume.pdf (English, one A4 page) with headless Chrome or Edge.
 // Run it from anywhere after changing data/town.js:
 //   node tools/make-cv.mjs
 // Needs Node 18+ and Chrome, Edge or Chromium. Set CHROME=/path/to/chrome if it isn't found.
@@ -13,7 +13,7 @@ import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = 'assets/resume.pdf';
+const OUT = 'assets/Rinrada-Laiad-Resume.pdf';
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.pdf': 'application/pdf' };
 
 function findChrome() {

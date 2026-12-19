@@ -812,7 +812,7 @@ function closeMatcher() {
   if (!current) homeView();
 }
 
-// The CV is the one-page English cv.html (the same page assets/resume.pdf is printed from), never a copy built here.
+// The CV is the one-page English cv.html (the same page assets/Rinrada-Laiad-Resume.pdf is printed from), never a copy built here.
 function printCv() {
   track('cv/print');
   window.open('cv.html', '_blank', 'noopener');

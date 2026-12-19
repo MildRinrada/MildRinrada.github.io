@@ -1,5 +1,5 @@
 // The CV (cv.html): one A4 page in English, built from data/town.js like the rest of the site.
-// assets/resume.pdf is this page printed by tools/make-cv.mjs.
+// assets/Rinrada-Laiad-Resume.pdf is this page printed by tools/make-cv.mjs.
 // Links are words (a name, "Live demo"), never a printed address: they stay clickable in the PDF.
 
 import { site, places } from '../data/town.js';
