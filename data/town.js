@@ -818,7 +818,7 @@ export const places = [
       { kind: 'infra', items: ['Static export', 'Vercel', 'BroadcastChannel'] },
       { kind: 'data', items: ['Recorded API data', 'localStorage (demo)'] },
     ],
-    links: { live: 'https://dark-grill-web-demo.vercel.app/' }, // no code link on purpose
+    links: { live: 'https://dark-grill-web-demo.vercel.app/', repo: 'https://github.com/MildRinrada/Dark-Grill-Demo' }, // the portfolio copy of the code, some features cut
     media: {
       images: ['01', '02', '03', '04'].map((n, i) => ({
         src: `assets/projects/dark-grill/${n}.webp`,
@@ -868,7 +868,7 @@ export const places = [
       { kind: 'infra', items: ['Vercel', 'Recorded API responses (demo)'] },
       { kind: 'data', items: ['In-memory data, reseeded daily'] },
     ],
-    links: { live: 'https://horizon-hotel-and-resort-web-demo.vercel.app/' }, // no code link, as with Dark Grill
+    links: { live: 'https://horizon-hotel-and-resort-web-demo.vercel.app/' }, // no code link
     media: shots('horizon-hotel', [
       { en: 'Home page with the search bar', th: 'หน้าแรกพร้อมแถบค้นหาห้องว่าง' },
       { en: 'Booking step 1: choose a room and rate', th: 'ขั้นที่ 1 ของการจอง: เลือกห้องและเรต' },
@@ -911,7 +911,7 @@ export const places = [
       { kind: 'infra', items: ['Docker', 'Vercel'] },
       { kind: 'data', items: ['PostgreSQL 16', 'PGlite and IndexedDB (demo)'] },
     ],
-    links: { live: 'https://learndeck-tutor-online-web-demo.vercel.app/' }, // no code link, as with Horizon
+    links: { live: 'https://learndeck-tutor-online-web-demo.vercel.app/', repo: 'https://github.com/MildRinrada/LearnDeck-Tutor-Online-Demo' }, // the portfolio copy of the code, some features cut
     media: shots('learndeck', [
       { en: 'Home page with the course search', th: 'หน้าแรกพร้อมช่องค้นหาคอร์ส' },
       { en: 'All courses, filtered by subject and level', th: 'คอร์สทั้งหมด กรองตามวิชาและระดับชั้น' },
@@ -954,7 +954,7 @@ export const places = [
       { kind: 'infra', items: ['Docker', 'Vercel', 'Vercel Blob'] },
       { kind: 'data', items: ['PostgreSQL'] },
     ],
-    links: { live: 'https://saeng-coffee-cafe-web-demo.vercel.app/' }, // no code link, as with Horizon
+    links: { live: 'https://saeng-coffee-cafe-web-demo.vercel.app/' }, // no code link
     media: shots('saeng-coffee', [
       { en: 'Home page with the open-now status', th: 'หน้าแรกพร้อมสถานะร้านเปิดอยู่' },
       { en: 'Menu by category, with photos and prices', th: 'เมนูแยกหมวด พร้อมรูปและราคา' },
