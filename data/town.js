@@ -735,7 +735,7 @@ export const places = [
   {
     id: 'kpop-mart',
     kind: 'project',
-    type: 'design',
+    type: 'university',
     icon: 'headphones',
     title: 'K-Pop Mart Thailand',
     short: 'K-Pop Mart',
@@ -766,13 +766,13 @@ export const places = [
   {
     id: 'mildtutor',
     kind: 'project',
-    type: 'design',
+    type: 'university',
     icon: 'book_star',
     title: 'MildTutor',
     tagline: 'Online course app, designed in Figma',
     why:
       'Most people take online courses on a phone, in short breaks, so a course app has to keep the next lesson within one tap. MildTutor is a solo design exercise in exactly that, with every screen designed for the phone first.',
-    category: 'App UI design, solo project',
+    category: 'App UI design, university solo project',
     status: null,
     at: { pos: [-2.15, 4.12] },
     model: { file: 'suburban/building-type-l.glb', scale: 0.95 },
