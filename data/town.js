@@ -355,11 +355,12 @@ export const places = [
     at: { pos: [0, -1.35] },
     model: { file: 'commercial/building-skyscraper-c.glb', scale: 1.15 },
     summary:
-      'I build and maintain web systems for Bookdose clients, on both the frontend and the backend: a learning centre for the Mass Rapid Transit Authority of Thailand (MRTA), a school library website and a foundation website. I work with stakeholders to pin down requirements and design features before building them.',
+      'I build and maintain web systems for Bookdose clients, on both the frontend and the backend: a learning centre for the Mass Rapid Transit Authority of Thailand (MRTA), a school library website, a foundation website and a customer service platform with AI features. I work with stakeholders to pin down requirements and design features before building them.',
     highlights: [
       'MRTA Learning Center: seven Laravel 13 apps behind one sign-in (portal, e-learning, e-library, room and event booking, knowledge centre, news). About 860 of my commits since March 2026; the system is on staging now.',
       'NK Digital Library for Matthayom Wat Nongkhaem School and the Thai Breastfeeding Center Foundation website: PHP backend and Bootstrap frontend, both live.',
       'Bookdose Customer Service: a customer service platform for many organisations, with web chat, LINE, email, Facebook and Instagram in one inbox.',
+      'AI in Customer Service: each organisation connects its own LLM key. AI drafts replies that cite knowledge-base articles, suggests tags and priority, summarises and translates conversations, and runs a chatbot on web, LINE and email that hands the chat to a person when it can\'t answer.',
       'Requirements analysis and feature design together with stakeholders.',
       'Quality and security as part of delivery, including security testing with OWASP ZAP.',
       'Workflow automation with n8n.',
