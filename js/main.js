@@ -464,6 +464,7 @@ function placeParts(p) {
     matched.length ? el('p', { class: 'p-match' }, starIcon(), ` ${t('match.have')}: `, matched.map((r) => r.skill.name).join(', ')) : null,
     progress(p),
     p.media?.images?.length ? gallery(p) : null,
+    tp(p, 'why') ? section(t('section.why'), el('p', { class: 'p-why', text: tp(p, 'why') })) : null,
     el('p', { class: 'p-summary', text: tp(p, 'summary') }),
     behind(p),
     p.highlights?.length ? section(p.kind === 'work' ? t('section.whatIDo') : t('section.highlights'), el('ul', { class: 'p-list' }, tp(p, 'highlights').map((h) => el('li', { text: h })))) : null,

@@ -31,8 +31,26 @@ const company = (params.get('to') ?? '')
 const role = site.pitch?.[params.get('role')] ? params.get('role') : null;
 const pitchRole = role ?? 'fullstack';
 const featured = ((role ? null : site.featured) ?? site.pitch?.[pitchRole]?.picks ?? []).map((id) => byId.get(id)).filter((p) => p?.kind === 'project');
-const others = projects.filter((p) => !featured.includes(p));
+// More projects: client work first, then demos, my own projects and designs (`type` in data/town.js), newest first
+// within each. University work waits under "Earlier work" at the end.
+const TYPES = ['client', 'demo', 'personal', 'design'];
+const typeRank = (p) => (TYPES.includes(p.type) ? TYPES.indexOf(p.type) : TYPES.length);
+const sorted = projects.filter((p) => !featured.includes(p)).sort((a, b) => typeRank(a) - typeRank(b));
+const earlier = sorted.filter((p) => p.type === 'university');
+const recent = sorted.filter((p) => p.type !== 'university');
+const others = [...recent, ...earlier];
 const num = (i) => String(i + 1);
+
+// Motion is small and optional: none of it runs when the visitor asks for less.
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const fineHover = matchMedia('(hover: hover) and (pointer: fine)');
+
+// Optional media (loop clips, full-page screenshots, the town preview) may not be in place yet: ask once per file.
+const heads = new Map();
+function exists(src) {
+  if (!heads.has(src)) heads.set(src, fetch(src, { method: 'HEAD' }).then((r) => r.ok).catch(() => false));
+  return heads.get(src);
+}
 
 let resumeOk = false;
 
@@ -131,11 +149,14 @@ function chips(items, n = 99) {
   return el(
     'ul',
     { class: 'chips' },
-    names.map((x) => {
-      const logo = LOGOS[x.toLowerCase()];
-      return el('li', { class: 'chip' }, logo && el('img', { src: `assets/icons/${logo}.svg`, alt: '', width: 18, height: 18, loading: 'lazy' }), x);
-    }),
+    names.map((x) => el('li', { class: 'chip' }, chipFace(x))),
   );
+}
+
+// a tool's logo (decorative: its name is written beside it) and its name
+function chipFace(x) {
+  const logo = LOGOS[x.toLowerCase()];
+  return [logo && el('img', { src: `assets/icons/${logo}.svg`, alt: '', width: 18, height: 18, loading: 'lazy' }), x];
 }
 
 // Red means "press this", and each screen has one: the résumé on the first screen, email in the contact block.
@@ -204,6 +225,7 @@ function hero() {
             edu && el('div', {}, el('dt', { text: t('home.fact.edu') }), el('dd', {}, logo(school, 'fact-logo'), `${edu.degree}, ${school ? title(school) : edu.school}`)),
           ),
           reachButtons({ resume: true }),
+          el('a', { class: 'link hero-town', href: 'town.html', onclick: () => track('town/enter-hero'), text: `${t('home.townHero')} →` }),
           el('p', { class: 'print-only print-contact', text: reach.join('   |   ') }),
         ),
         site.photo && el('figure', { class: 'hero-portrait' }, el('img', { src: site.photo, width: 800, height: 800, alt: t('home.photoAlt', { name }), fetchpriority: 'high' })),
@@ -231,11 +253,77 @@ function shot(p, cls) {
   const c = cover(p);
   if (!c) return el('div', { class: `${cls} shot-type`, 'aria-hidden': 'true' }, el('span', { text: tp(p, 'short') ?? title(p) }));
   const i = viewable(p).indexOf(c);
-  return el(
+  const btn = el(
     'button',
     { class: cls, type: 'button', title: t('img.open'), onclick: () => openViewer(p, i) },
     el('img', { src: smallOf(c.src), alt: altOf(p, c), loading: 'lazy', decoding: 'async', width: 560, height: 350, onload: shown, onerror: shown }),
   );
+  if (p.full) hoverScroll(btn, smallOf(p.full));
+  return btn;
+}
+
+// A live website's card: pointed at (or focused from the keyboard), the whole page scrolls past slowly, top to
+// bottom, and goes back on leaving. The full-page picture loads on the first hover only, and when it is missing
+// the card just keeps its still. The movement itself is CSS (.has-full in css/home.css).
+function hoverScroll(btn, src) {
+  let state = 'idle';
+  const measure = (img) => {
+    const dist = Math.max(0, img.offsetHeight - btn.clientHeight);
+    btn.style.setProperty('--scroll', `${-dist}px`);
+    btn.style.setProperty('--scroll-time', `${Math.min(14, Math.max(2, dist / 160)).toFixed(1)}s`);
+  };
+  const start = (e) => {
+    if (reduced.matches || btn.classList.contains('is-loop')) return;
+    if (e.type === 'focus' ? !btn.matches(':focus-visible') : !fineHover.matches) return;
+    if (state === 'ready') return measure($('.shot-full', btn));
+    if (state !== 'idle') return;
+    state = 'loading';
+    const img = el('img', { class: 'shot-full', src, alt: '', 'aria-hidden': 'true', decoding: 'async' });
+    img.addEventListener('load', () => {
+      state = 'ready';
+      btn.classList.add('has-full'); // first, so the still's hover zoom never reaches the new picture
+      btn.append(img);
+      measure(img);
+    }, { once: true });
+    img.addEventListener('error', () => (state = 'missing'), { once: true });
+  };
+  btn.addEventListener('pointerenter', start);
+  btn.addEventListener('focus', start);
+}
+
+// Selected work: a short silent clip in place of the first screenshot (`media.loop` in data/town.js). The still
+// stays underneath, so a missing or broken clip leaves the page as it was. It plays only while on screen.
+const clipWatch = new IntersectionObserver(
+  (entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) e.target.play().catch(() => {});
+      else e.target.pause();
+    }
+  },
+  { threshold: 0.25 },
+);
+
+function loopClip(p, btn, still) {
+  const loop = p.media?.loop;
+  if (!loop?.src || reduced.matches) return;
+  // the poster is asked for only once the clip is known to be there
+  exists(loop.src).then(async (ok) => {
+    if (!ok) return;
+    const hasPoster = loop.poster ? await exists(loop.poster) : false;
+    if (!btn.isConnected || reduced.matches) return;
+    const v = el('video', { class: 'shot-loop', src: loop.src, poster: hasPoster ? loop.poster : still.src, muted: true, loop: true, playsinline: true, preload: 'none', 'aria-hidden': 'true' });
+    v.muted = true;
+    v.addEventListener('error', () => {
+      clipWatch.unobserve(v);
+      v.remove();
+      btn.classList.remove('is-loop');
+      btn.removeAttribute('aria-label');
+    }, { once: true });
+    btn.classList.add('is-loop');
+    btn.setAttribute('aria-label', t('img.loop', { title: title(p) }));
+    btn.append(v);
+    clipWatch.observe(v);
+  });
 }
 
 function links(p) {
@@ -257,20 +345,23 @@ function links(p) {
 
 // The long version, folded away: the summary, the highlights, the tools and the story behind the build.
 // Everything technical lives here, so the part shown first can stay in plain words.
-function details(p) {
+// On a small card the "why" opens first in here, so the cards stay short; a featured project shows it outright.
+function details(p, { why = false } = {}) {
+  const reason = why && whyOf(p, 'why');
   const lead = tp(p, 'summary') && el('p', { class: 'summary', text: tp(p, 'summary') });
   const rest = tp(p, 'highlights') ?? [];
   const tools = stackOf(p);
   const s = tp(p, 'story');
   const beats = s ? ['problem', 'choice', 'result'].filter((k) => s[k]) : [];
-  if (!lead && !rest.length && !beats.length && !tools.length) return null;
+  if (!reason && !lead && !rest.length && !beats.length && !tools.length) return null;
   return el(
     'details',
     { class: 'more', ontoggle: (e) => e.currentTarget.open && track(`details/${p.id}`) },
-    el('summary', { text: t('home.card.details') }),
+    el('summary', { text: t(reason ? 'home.card.whyHow' : 'home.card.details') }),
     el(
       'div',
       { class: 'more-body' },
+      reason,
       lead,
       rest.length ? el('ul', { class: 'bullets' }, rest.map((h) => el('li', { text: h }))) : null,
       tools.length ? el('div', { class: 'more-stack' }, el('p', { class: 'more-label', text: t('home.stack') }), chips(tools)) : null,
@@ -301,13 +392,26 @@ function gallery(p) {
         onerror: shown,
       }),
     );
-  const [first, ...rest] = pics;
-  return el('div', { class: 'gallery' }, pic(first, 'gallery-main', true), rest.length ? el('div', { class: `gallery-row n${rest.length}` }, rest.map((m) => pic(m, 'gallery-thumb', false))) : null);
+  const [first, ...others] = pics;
+  const main = pic(first, 'gallery-main', true);
+  if (p.full) hoverScroll(main, p.full);
+  loopClip(p, main, $('img', main));
+  return el('div', { class: 'gallery' }, main, others.length ? el('div', { class: `gallery-row n${others.length}` }, others.map((m) => pic(m, 'gallery-thumb', false))) : null);
 }
 
 const capOf = (m) => (typeof m.caption === 'string' ? m.caption : m.caption?.[getLang()] ?? m.caption?.en ?? '');
-// every screenshot says what it shows: "Dark Grill: Kitchen display"
-const altOf = (p, m) => (capOf(m) ? `${title(p)}: ${capOf(m)}` : t('img.shot', { n: viewable(p).indexOf(m) + 1 }) + `, ${title(p)}`);
+// every screenshot says what it shows: "Dark Grill: Kitchen display", or at least whose it is
+function altOf(p, m) {
+  if (capOf(m)) return `${title(p)}: ${capOf(m)}`;
+  const n = viewable(p).filter((x) => !isVideo(x)).indexOf(m);
+  return n > 0 ? t('img.shotNOf', { n: n + 1, title: title(p) }) : t('img.shotOf', { title: title(p) });
+}
+
+// Why a business needs this kind of system (or, for coursework, the problem it explored): read before the features
+const whyOf = (p, cls) => tp(p, 'why') && el('p', { class: cls }, el('span', { class: 'why-label', text: t('section.why') }), ' ', tp(p, 'why'));
+
+// Client, Demo, Personal, Design or University, above the project's name
+const typeTag = (p) => p.type && el('span', { class: `type-tag type-${p.type}`, text: t(`type.${p.type}`) });
 
 // A featured project: screenshots on one side; on the other, in plain words, what I did, who it is for and
 // what came of it. The technical story waits behind "How I built it".
@@ -315,12 +419,13 @@ function feature(p, i) {
   const brief = tp(p, 'brief') ?? (tp(p, 'highlights') ?? []).slice(0, 3);
   return el(
     'article',
-    { class: 'feature', id: p.id, 'aria-labelledby': `${p.id}-title` },
+    { class: 'feature reveal', id: p.id, 'aria-labelledby': `${p.id}-title` },
     gallery(p),
     el(
       'div',
       { class: 'feature-text' },
-      el('header', { class: 'feature-head' }, el('span', { class: 'num', text: num(i) }), el('h3', { id: `${p.id}-title`, text: title(p) }), el('p', { class: 'tagline', text: tp(p, 'tagline') })),
+      el('header', { class: 'feature-head' }, el('p', { class: 'feature-eyebrow' }, el('span', { class: 'num', text: num(i) }), typeTag(p)), el('h3', { id: `${p.id}-title`, text: title(p) }), el('p', { class: 'tagline', text: tp(p, 'tagline') })),
+      whyOf(p, 'why why-feature'),
       brief.length ? el('ul', { class: 'bullets' }, brief.map((h) => el('li', { text: h }))) : null,
       links(p),
       details(p),
@@ -330,7 +435,7 @@ function feature(p, i) {
 
 // Every other project: a small card, picture first.
 function card(p) {
-  return el('li', { class: 'card', id: p.id }, shot(p, 'shot card-shot'), el('h4', { text: title(p) }), el('p', { class: 'tagline', text: tp(p, 'tagline') }), links(p), details(p));
+  return el('li', { class: 'card reveal', id: p.id }, shot(p, 'shot card-shot'), typeTag(p), el('h4', { text: title(p) }), el('p', { class: 'tagline', text: tp(p, 'tagline') }), links(p), details(p, { why: true }));
 }
 
 // ---------- searching "More projects" ----------
@@ -372,6 +477,9 @@ const wordRe = (w, flags = '') => new RegExp(`(?<![a-z])${w.replace(/[-]/g, '\\-
 const blank = (s, i, len) => s.slice(0, i) + ' '.repeat(len) + s.slice(i + len);
 
 function parseQuery(q) {
+  // a skill from the Skills list, typed or pressed, finds exactly the projects counted on its button
+  const exact = skillUse().get(q.trim().toLowerCase());
+  if (exact) return [(p) => exact.has(p.id)];
   let rest = ` ${q.toLowerCase()} `;
   const need = [];
   for (const r of ROLE_WORDS) {
@@ -408,6 +516,8 @@ function parseQuery(q) {
 }
 
 let moreQuery = ''; // kept across a language switch, which redraws the page
+let earlierOpen = false; // whether "Earlier work" is open, also kept across a language switch
+let earlierBySearch = false; // opened by a search rather than by hand, so it closes again when the search is cleared
 
 function searchMore() {
   const input = $('#more-q');
@@ -423,6 +533,17 @@ function searchMore() {
     const ok = fits(p);
     if (li) li.hidden = !ok;
     if (ok) n += 1;
+  }
+  // a match among the university projects opens "Earlier work"; with none there, the fold steps aside
+  const box = $('#earlier');
+  if (box) {
+    const inside = earlier.some(fits);
+    box.hidden = Boolean(typed) && !inside;
+    if (typed && inside && !box.open) {
+      box.open = earlierOpen = earlierBySearch = true;
+    } else if (!typed && earlierBySearch) {
+      box.open = earlierOpen = earlierBySearch = false;
+    }
   }
   $('.more-clear').hidden = !typed;
   $('.more-count').textContent = typed ? (n ? t('home.more.count', { n, total: others.length }) : t('home.more.none', { q: typed })) : '';
@@ -477,15 +598,79 @@ function work() {
     t('home.work.title'),
     t('home.work.sub'),
     el('div', { class: 'features' }, featured.map(feature)),
-    others.length ? el('h3', { class: 'sub-head', text: t('home.more.title') }) : null,
+    townBlock(),
+    others.length ? el('h3', { class: 'sub-head reveal', id: 'more-title', tabindex: '-1', text: t('home.more.title') }) : null,
     others.length ? moreSearchBox() : null,
     others.length ? el('p', { class: 'more-count', role: 'status' }) : null,
     others.length ? el('p', { class: 'more-also' }) : null,
     // On a phone the other projects wait behind one button, so the page reaches Experience in a few swipes.
     // The button is hidden on wider screens, where the cards are always shown.
     others.length ? el('button', { class: 'btn btn-line more-toggle', type: 'button', 'aria-controls': 'more-cards', 'aria-expanded': 'false', text: t('home.more.show', { n: others.length }), onclick: openCards }) : null,
-    others.length ? el('ul', { class: 'cards', id: 'more-cards' }, others.map(card)) : null,
+    others.length
+      ? el(
+          'div',
+          { class: 'more-list', id: 'more-cards' },
+          recent.length ? el('ul', { class: 'cards' }, recent.map(card)) : null,
+          earlier.length
+            ? el(
+                'details',
+                {
+                  class: 'earlier',
+                  id: 'earlier',
+                  open: earlierOpen,
+                  ontoggle: (e) => {
+                    earlierOpen = e.currentTarget.open;
+                    if (!earlierOpen) earlierBySearch = false;
+                  },
+                },
+                el('summary', {}, el('span', { class: 'earlier-title', text: t('home.more.earlier', { n: earlier.length }) }), el('span', { class: 'earlier-sub', text: t('home.more.earlierSub') })),
+                el('ul', { class: 'cards' }, earlier.map(card)),
+              )
+            : null,
+        )
+      : null,
   );
+}
+
+// ---------- the 3D town, right after the featured work ----------
+// A heading, one line, a preview and the way in. The preview is a short clip when assets/town/preview.webm is in
+// place (its poster when the visitor asks for less motion), else the poster alone, else nothing at all.
+const PREVIEW = { video: null /* add 'assets/town/preview.webm' once it exists */, poster: 'assets/town/preview-poster.webp' };
+
+function townBlock() {
+  const media = el('a', { class: 'town-media', href: 'town.html', tabindex: '-1', 'aria-hidden': 'true', hidden: true, onclick: () => track('town/enter-preview') });
+  const block = el(
+    'section',
+    { class: 'town-block reveal', 'aria-labelledby': 'town-block-title' },
+    el(
+      'div',
+      { class: 'town-block-text' },
+      el('h3', { id: 'town-block-title', text: t('home.townBlock.title') }),
+      el('p', { text: t('home.townBlock.body') }),
+      el('a', { class: 'link', href: 'town.html', onclick: () => track('town/enter-block'), text: `${t('home.townBlock.open')} →` }),
+    ),
+    media,
+  );
+  Promise.all([PREVIEW.video ? exists(PREVIEW.video) : false, exists(PREVIEW.poster)]).then(([hasVideo, hasPoster]) => {
+    if (!media.isConnected) return;
+    const poster = () => el('img', { src: PREVIEW.poster, alt: t('home.townBlock.alt'), loading: 'lazy', decoding: 'async', width: 1280, height: 720 });
+    let node = null;
+    if (hasVideo && !reduced.matches) {
+      node = el('video', { src: PREVIEW.video, poster: hasPoster ? PREVIEW.poster : null, muted: true, loop: true, playsinline: true, autoplay: true, preload: 'none', 'aria-label': t('home.townBlock.alt') });
+      node.muted = true;
+      node.addEventListener('error', () => {
+        clipWatch.unobserve(node);
+        if (hasPoster) node.replaceWith(poster());
+        else (media.hidden = true), block.classList.remove('has-media');
+      }, { once: true });
+      clipWatch.observe(node);
+    } else if (hasPoster) node = poster();
+    if (!node) return;
+    media.replaceChildren(node);
+    media.hidden = false;
+    block.classList.add('has-media');
+  });
+  return block;
 }
 
 function openCards() {
@@ -501,7 +686,7 @@ const logo = (p, cls) => p?.logo && el('img', { class: cls, src: p.logo, width: 
 function entry(p, extra) {
   return el(
     'article',
-    { class: 'entry', id: p.id },
+    { class: 'entry reveal', id: p.id },
     el('p', { class: 'entry-when' }, logo(p, 'entry-logo'), el('span', { text: tp(p, 'period') }), tp(p, 'workMode') && el('span', { class: 'muted', text: tp(p, 'workMode') })),
     el(
       'div',
@@ -532,15 +717,76 @@ function experience() {
   );
 }
 
+// Every skill shown has a project behind it: a skill counts for a project when the project's stack names it
+// ("Tailwind CSS 4" counts for Tailwind CSS, "Docker Compose" for Docker). A skill no project names stays in
+// data/town.js but is not shown, and comes back on its own once a project lists it.
+const sameTool = (x, item) => {
+  const a = toolName(x).toLowerCase();
+  const b = item.toLowerCase();
+  return a === b || a.startsWith(`${b} `);
+};
+const tiers = () => (site.about.skillTiers ?? site.about.skills).map((g) => ({ label: g.label, items: g.items.map((x) => ({ name: x, ids: projects.filter((p) => stackOf(p).some((s) => sameTool(s, x))).map((p) => p.id) })).filter((s) => s.ids.length) }));
+let skillMap = null;
+// "go" → the ids of the projects that use Go, for every skill on show
+function skillUse() {
+  skillMap ??= new Map(tiers().flatMap((g) => g.items.map((s) => [s.name.toLowerCase(), new Set(s.ids)])));
+  return skillMap;
+}
+
+// A skill pressed in the Skills list: the project search below Selected work, filled in with that skill.
+function filterBySkill(name) {
+  const input = $('#more-q');
+  track('skills/filter');
+  if (!input) return $('#work')?.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth' });
+  input.value = name;
+  searchMore();
+  const head = $('#more-title');
+  head.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
+  head.focus({ preventScroll: true }); // the count under the search box is a live region, so it is read out
+}
+
 function skills() {
   return section(
     'skills',
     t('home.skills.title'),
-    null,
+    t('home.skills.sub'),
     el(
       'dl',
       { class: 'skills' },
-      (site.about.skillTiers ?? site.about.skills).map((g) => el('div', { class: 'skill-row' }, el('dt', { text: skillLabel(g.label) }), el('dd', {}, chips(g.items)))),
+      tiers()
+        .filter((g) => g.items.length)
+        .map((g) =>
+          el(
+            'div',
+            { class: 'skill-row reveal' },
+            el('dt', { text: skillLabel(g.label) }),
+            el(
+              'dd',
+              {},
+              el(
+                'ul',
+                { class: 'chips' },
+                g.items.map((s) =>
+                  el(
+                    'li',
+                    {},
+                    el(
+                      'button',
+                      {
+                        class: 'chip chip-btn',
+                        type: 'button',
+                        'aria-label': s.ids.length > 1 ? t('home.skills.filter', { skill: s.name, n: s.ids.length }) : t('home.skills.filter1', { skill: s.name }),
+                        onclick: () => filterBySkill(s.name),
+                      },
+                      chipFace(s.name),
+                      el('span', { class: 'chip-n', 'aria-hidden': 'true', text: s.ids.length }),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
     ),
   );
 }
@@ -603,7 +849,7 @@ function renderViewer() {
   $('#viewer').setAttribute('aria-label', t('home.viewer', { title: title(p) }));
   const node = isVideo(m)
     ? el('video', { src: m.src, controls: true, autoplay: true, playsinline: true, preload: 'metadata', poster: m.poster ?? cover(p)?.src, 'aria-label': label })
-    : el('img', { src: m.src, alt: `${title(p)}: ${label}`, decoding: 'async', onclick: (e) => e.currentTarget.parentElement.classList.toggle('is-zoomed') });
+    : el('img', { src: m.src, alt: altOf(p, m), decoding: 'async', onclick: (e) => e.currentTarget.parentElement.classList.toggle('is-zoomed') });
   $('.viewer-stage').classList.remove('is-zoomed');
   $('.viewer-stage').replaceChildren(node);
   for (const b of $$('.viewer-prev, .viewer-next')) b.hidden = items.length < 2;
@@ -630,6 +876,49 @@ function wireViewer() {
 
 // ---------- language and boot ----------
 const pillWatch = new IntersectionObserver(([e]) => $('.pill').classList.toggle('is-on', !e.isIntersecting));
+
+// The menu underlines the section being read: the one crossing a line a little above the middle of the screen.
+const inView = new Set();
+const spyWatch = new IntersectionObserver(
+  (entries) => {
+    for (const e of entries) e.isIntersecting ? inView.add(e.target.id) : inView.delete(e.target.id);
+    const links = $$('.pill-link');
+    const current = links.map((a) => a.hash.slice(1)).filter((id) => inView.has(id)).pop();
+    for (const a of links) {
+      const on = a.hash === `#${current}`;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    }
+  },
+  { rootMargin: '-40% 0px -55% 0px' },
+);
+
+// Headings and cards rise 14px and fade in once, as they come into view. The hidden starting state exists only
+// under html.js-reveal, which only this script sets, so without JavaScript (or with less motion) all of it shows.
+const revealWatch = new IntersectionObserver(
+  (entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add('is-revealed');
+      revealWatch.unobserve(e.target);
+    }
+  },
+  { rootMargin: '0px 0px -40px 0px' },
+);
+let renders = 0;
+function reveal() {
+  revealWatch.disconnect();
+  renders += 1;
+  if (reduced.matches) return document.documentElement.classList.remove('js-reveal');
+  document.documentElement.classList.add('js-reveal');
+  for (const node of $$('.reveal')) {
+    // after a language switch, what is already on screen or above it stays put
+    if (renders > 1 && node.getBoundingClientRect().top < innerHeight) node.classList.add('is-revealed');
+    else revealWatch.observe(node);
+  }
+}
+
 function render() {
   const lang = getLang();
   document.documentElement.lang = lang;
@@ -640,6 +929,10 @@ function render() {
   $('#main').replaceChildren(...[hero(), fit(), work(), experience(), skills(), contact()].filter(Boolean));
   if (moreQuery.trim()) searchMore(); // a language switch keeps what was typed in the project search
   footer();
+  reveal();
+  inView.clear();
+  spyWatch.disconnect();
+  for (const id of ['work', 'experience', 'skills', 'contact']) if (document.getElementById(id)) spyWatch.observe(document.getElementById(id));
   // the pill menu floats in once the top of the first screen has scrolled away (watch the new one after each render)
   pillWatch.disconnect();
   pillWatch.observe($('.hero')); // the pill comes in only once the whole first screen is gone, so it never covers its buttons
@@ -663,6 +956,8 @@ function goToHash() {
   const target = id && document.getElementById(id);
   if (!target) return;
   if (target.closest('#more-cards')) openCards(); // a link to one of the folded projects opens them first
+  const fold = target.closest('details.earlier');
+  if (fold) fold.open = earlierOpen = true;
   target.scrollIntoView();
   if (target.matches('article, li')) target.classList.add('is-target');
 }

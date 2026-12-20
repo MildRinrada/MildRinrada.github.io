@@ -9,6 +9,12 @@
 // and add a line to that place's media.images below. See assets/projects/README.md.
 //
 // status: 'live' (lights on at night), 'building' (scaffolding, optional progress) or null (no badge)
+// type (home page label and order in More projects): 'client' (real work for a client), 'demo' (a full-stack demo
+// anyone can try), 'personal' (my own project), 'design' (Figma) or 'university' (KMITL work, folded under Earlier work)
+// full: a full-page screenshot (and its sm/ copy) that scrolls slowly on hover; the normal still shows when it is missing
+// why: one or two sentences on why a business needs this kind of system (or, for coursework, the problem it explored),
+// read before the feature list on the home page and in the town's panel. Thai: th.places[id].why
+// media.loop: { src, poster } a short silent clip shown in Selected work instead of the first screenshot
 // icon: a file name in assets/icons/ (Fluent UI System Icons, colour set, MIT licence)
 
 export const site = {
@@ -30,7 +36,7 @@ export const site = {
   // public on the site, so the number would be too.
   // The featured projects on the home page (index.html), in order, when the link names no role.
   // the three projects told in full on the home page; every other project is a small card below them
-  featured: ['dark-grill', 'mrta-learning-center', 'happy-paws-clinic'],
+  featured: ['dark-grill', 'learndeck', 'happy-paws-clinic'],
   cv: {
     phone: '',
     school: "King Mongkut's Institute of Technology Ladkrabang",
@@ -85,20 +91,21 @@ export const site = {
       { label: 'Data & infra', items: ['PostgreSQL', 'MySQL', 'Redis', 'Docker', 'Nginx', 'Git', 'GitHub'] },
       { label: 'Tools', items: ['n8n', 'OWASP ZAP', 'Herd', 'XAMPP', 'Adobe Photoshop'] },
     ],
-    // The home page shows skills in two levels rather than one long list.
+    // The home page shows skills in two levels rather than one long list. Only the ones a project on the page
+    // uses are shown, each as a button that lists those projects (js/home.js, skillTiers). The rest stay here and
+    // come back by themselves once a project's `layers` name them. Hidden now: Git, n8n and OWASP ZAP (no project
+    // lists them; they are in the Bookdose entry under Experience) and NestJS (only in MewBark AI, which is hidden).
     skillTiers: [
       { label: 'At work (Bookdose)', items: ['PHP', 'Laravel', 'Python', 'MySQL', 'Tailwind CSS', 'Docker', 'Git', 'n8n', 'OWASP ZAP'] },
       { label: 'Often in my own projects', items: ['Next.js', 'TypeScript', 'React', 'Node.js', 'NestJS', 'Go', 'Gin', 'C#', 'ASP.NET Core', 'Django', 'FastAPI', 'Angular', 'PostgreSQL', 'Redis', 'Nginx'] },
     ],
   },
 
-  // The two numbers in the corner of the home page's first screen (index.html): the first sits on the page, the
-  // second in the black box. Facts someone can check in the projects below. Thai labels: site.proof in data/town.th.js.
-  // The figures on the first screen: outcomes an HR reader can weigh, not counts of code. Years at work are
-  // already in the line under the name, so they are not repeated here.
+  // The three figures along the bottom of the home page's first screen (index.html), each a number and what it
+  // means: facts someone can check in the projects below. Thai labels: site.proof in data/town.th.js.
+  // Outcomes an HR reader can weigh, not counts of code. Years at work are already in the line under the name.
   proof: [
-    // a name HR knows weighs more than a small number
-    { value: 'MRTA', label: 'and 2 more organisations I build systems for at Bookdose: a school and a foundation' },
+    { value: '3', label: 'organisations use systems I build at Bookdose: MRTA, a school and a foundation' },
     { value: '6', label: 'live demos anyone can open and try: Dark Grill, Happy Paws, Horizon Hotel, LearnDeck, SAENG COFFEE and HOM COFFEE' },
     { value: '3.56', label: 'GPAX, First Class Honors at KMITL' },
   ],
@@ -228,9 +235,12 @@ export const places = [
   {
     id: 'fictionthai',
     kind: 'project',
+    type: 'personal',
     icon: 'book_open',
     title: 'FictionThai',
     tagline: 'Full-stack novel & writing platform',
+    why:
+      'Thai web fiction is read both as prose and as chat-style stories, and moving a story from one format to the other usually means rewriting every chapter. Writers also want help with spelling and consistency without sending their manuscript to an online AI service, so here the assistant runs locally and only suggests.',
     category: 'Solo full-stack project',
     status: 'building',
     statusNote: 'In development, running locally',
@@ -273,10 +283,13 @@ export const places = [
     // Written from C:\Customer Service Github (README, docs/architecture.md, docs/features, docs/security).
     id: 'customer-service',
     kind: 'project',
+    type: 'client',
     icon: 'chat_multiple',
     title: 'Bookdose Customer Service',
     short: 'Customer Service', // the pin label in town
     tagline: 'Customer service platform for many organisations',
+    why:
+      'When a team answers LINE, Facebook, Instagram, email and web chat in separate apps, messages slip through and nobody can see whether a promised reply went out on time. One inbox with SLAs puts every conversation and every deadline in one place, and a database for each organisation keeps one client\'s customers away from another\'s.',
     cv: 'A multi-tenant customer service platform with a database per organisation: web chat, LINE, email, Facebook and Instagram in one inbox, SLAs, a knowledge base and AI reply drafts. About 400 API routes and 585 automated tests.',
     category: 'Full-stack project',
     status: null,
@@ -342,11 +355,12 @@ export const places = [
     at: { pos: [0, -1.35] },
     model: { file: 'commercial/building-skyscraper-c.glb', scale: 1.15 },
     summary:
-      'I build a full-stack online learning platform, working on both the frontend and the backend. I work with stakeholders to analyse requirements and design features, and deliver web applications tailored to the needs of government agencies.',
+      'I build and maintain web systems for Bookdose clients, on both the frontend and the backend: a learning centre for the Mass Rapid Transit Authority of Thailand (MRTA), a school library website and a foundation website. I work with stakeholders to pin down requirements and design features before building them.',
     highlights: [
-      'Full-stack development of an online learning platform, frontend and backend.',
+      'MRTA Learning Center: seven Laravel 13 apps behind one sign-in (portal, e-learning, e-library, room and event booking, knowledge centre, news). About 860 of my commits since March 2026; the system is on staging now.',
+      'NK Digital Library for Matthayom Wat Nongkhaem School and the Thai Breastfeeding Center Foundation website: PHP backend and Bootstrap frontend, both live.',
+      'Bookdose Customer Service: a customer service platform for many organisations, with web chat, LINE, email, Facebook and Instagram in one inbox.',
       'Requirements analysis and feature design together with stakeholders.',
-      'Web applications delivered for government agencies, built and maintained to be scalable and easy to use.',
       'Quality and security as part of delivery, including security testing with OWASP ZAP.',
       'Workflow automation with n8n.',
     ],
@@ -360,9 +374,12 @@ export const places = [
   {
     id: 'securesight',
     kind: 'project',
+    type: 'personal',
     icon: 'shield_checkmark',
     title: 'SecureSight',
     tagline: 'Web security scanning & risk management',
+    why:
+      'Scanners that call every missing header High bury the few findings that matter, so teams stop reading the report. Ranking findings by CVSS score and likelihood tells them what to fix first, and a passive scan can run against a live site without looking like an attack.',
     cv: 'A passive web security scanner: 50 checks in 9 modules, with findings ranked by CVSS 3.1 score and likelihood rather than listed, role-based access, two-factor sign-in and reports in four formats.',
     category: 'Full-stack project',
     status: null,
@@ -412,11 +429,14 @@ export const places = [
   {
     id: 'laptop-recommendation',
     kind: 'project',
+    type: 'university',
     icon: 'laptop',
     title: 'Laptop Recommendation',
     short: 'Laptop Advisor',
     // Written from C:\Portfolio Project\Web-Application-For-Laptops-Recommendation (README, docs/UI.md, app/).
     tagline: 'Laptop advice from a rule-based expert system',
+    why:
+      'Laptop spec sheets are hard to compare for people who only know their budget and what they need the laptop for. This special project explored whether a rule-based expert system, asking one plain question at a time, can turn those answers into a short list of models that fit.',
     category: 'Special problem project, KMITL',
     status: null,
     at: { pos: [5.4, -1.3] },
@@ -451,10 +471,14 @@ export const places = [
   {
     id: 'nk-digital-library',
     kind: 'project',
+    type: 'client',
+    full: 'assets/projects/nk-digital-library/full.webp', // full-page screenshot that scrolls on hover; sm/full.webp for cards
     icon: 'library',
     title: 'NK Digital Library',
     short: 'NK Library',
     tagline: 'Official website of Matthayom Wat Nongkhaem School',
+    why:
+      'A school library\'s books, news and activities only reach students and parents if they can be found online. A website the school keeps up to date puts the book catalogue and announcements where students already look, on their phones.',
     category: 'Work project at Bookdose',
     status: 'live',
     at: { pos: [-5.0, 1.6] },
@@ -480,10 +504,14 @@ export const places = [
   {
     id: 'thai-breastfeeding-center',
     kind: 'project',
+    type: 'client',
+    full: 'assets/projects/thai-breastfeeding-center/full.webp', // full-page screenshot that scrolls on hover; sm/full.webp for cards
     icon: 'person_heart',
     title: 'Thai Breastfeeding Center Foundation',
     short: 'Breastfeeding Center',
     tagline: 'Official foundation website',
+    why:
+      'New parents look for breastfeeding advice online at any hour, and advice from forums and social posts is hard to check. The foundation\'s own site puts its learning resources, articles by the child\'s age and a clinic finder in one place parents can trust.',
     category: 'Work project at Bookdose',
     status: 'live',
     at: { pos: [-3.0, 1.55] },
@@ -509,9 +537,12 @@ export const places = [
   {
     id: 'kawaiibake',
     kind: 'project',
+    type: 'personal',
     icon: 'building_store',
     title: 'KawaiiBake',
     tagline: 'Full-stack bakery tutorial platform',
+    why:
+      'Baking videos show a recipe, but they cannot tell learners whether they got it right, and a learner who gets stuck has nobody to ask. Structured courses with quizzes, certificates that can be checked and a community gallery for questions turn watching into learning someone can measure.',
     category: 'Full-stack project',
     status: null, // TODO: confirm. Only 'live' lights the windows at night.
     at: { pos: [-1.0, 1.6] },
@@ -542,10 +573,14 @@ export const places = [
   {
     id: 'happy-paws-clinic',
     kind: 'project',
+    type: 'demo',
+    full: 'assets/projects/happy-paws-clinic/full.webp', // full-page screenshot that scrolls on hover; sm/full.webp for cards
     icon: 'animal_paw_print',
     title: 'Happy Paws Clinic',
     short: 'Happy Paws',
     tagline: 'Veterinary clinic system, demo version',
+    why:
+      'Most clinics still take bookings by phone and chat, so the front desk is busiest exactly when owners and their pets are waiting in front of it, and a slot given to two people ends in an argument. Online booking that cannot double-book and a queue board that shows who is next take that load off the desk.',
     brief: [
       'Built the clinic’s public website and the staff system end to end: online booking, a live queue board, a calendar for each vet and a pet register.',
       'Pet owners book without an account, and two people can never get the same slot, even when they click at the same moment.',
@@ -584,12 +619,14 @@ export const places = [
     },
     links: { live: 'https://clinic-web-demo-seven.vercel.app/', repo: 'https://github.com/MildRinrada/Happy-Paws-Clinic-Demo' },
     // From the Dev Portal's captures (C:\My Project\Rinrada-Dev-Portal\assets\shots\paws-*.webp).
-    media: shots('happy-paws-clinic', [
-      { en: 'Home page', th: 'หน้าแรกของคลินิก' },
-      { en: 'Online booking', th: 'จองนัดออนไลน์' },
-      { en: 'Appointment calendar', th: 'ปฏิทินนัดหมาย' },
-      { en: 'Live queue board', th: 'จอคิวแบบ realtime' },
-    ]),
+    media: {
+      ...shots('happy-paws-clinic', [
+        { en: 'Home page', th: 'หน้าแรกของคลินิก' },
+        { en: 'Online booking', th: 'จองนัดออนไลน์' },
+        { en: 'Appointment calendar', th: 'ปฏิทินนัดหมาย' },
+        { en: 'Live queue board', th: 'จอคิวแบบ realtime' },
+      ]),
+    },
   },
   {
     // The project README spells it "MeowBark AI". Pick one spelling and use it everywhere.
@@ -597,9 +634,12 @@ export const places = [
     hidden: true,
     id: 'mewbark-ai',
     kind: 'project',
+    type: 'personal',
     icon: 'bot_sparkle',
     title: 'MewBark AI',
     tagline: 'AI pet companion on LINE',
+    why:
+      'Pet owners keep vaccine dates, vet visits and feeding notes in their heads or scattered across chats. A companion inside LINE, the app they already open every day, keeps a journal and reminders for each pet with nothing new to install.',
     category: 'Full-stack project',
     status: 'building',
     progress: { value: 3, total: 8, label: 'build phases complete' },
@@ -626,10 +666,13 @@ export const places = [
   {
     id: 'thai-emotion-detection',
     kind: 'project',
+    type: 'university',
     icon: 'person_feedback',
     title: 'Thai Emotion Detection',
     short: 'Emotion AI',
     tagline: 'Reads a Thai sentence and names the feeling',
+    why:
+      'Thai is written without spaces between words, so text tools built for English cannot read the feeling in a Thai sentence. This coursework explored how far word segmentation with attacut and a Naive Bayes classifier get with four emotions.',
     category: 'Machine learning project',
     status: null,
     at: { pos: [2.4, 1.6] },
@@ -656,10 +699,13 @@ export const places = [
     // Written from https://github.com/MildRinrada/Movie-Recommendation-Bot-Line and the project deck.
     id: 'line-movie-bot',
     kind: 'project',
+    type: 'university',
     icon: 'video',
     title: 'LINE Chatbot “วันนี้ดูอะไร”',
     short: 'Movie Bot',
     tagline: 'A LINE chatbot that recommends movies',
+    why:
+      'Choosing something to watch takes longer than it should when films are spread across many streaming apps. This project explored answering that inside LINE, where people already chat, by asking for a genre, language or year in plain words.',
     category: 'Chatbot project',
     status: null,
     at: { pos: [3.9, 1.6] },
@@ -689,10 +735,13 @@ export const places = [
   {
     id: 'kpop-mart',
     kind: 'project',
+    type: 'design',
     icon: 'headphones',
     title: 'K-Pop Mart Thailand',
     short: 'K-Pop Mart',
     tagline: 'UI design for an online K-pop album store',
+    why:
+      'K-pop fans choose albums by cover, version and artist, and general online shops bury those details in long product lists. This design starts from the cover art and the weekly best-sellers, so a fan can find the right album quickly, in Thai or English.',
     category: 'UI design, university group project',
     status: null,
     at: { pos: [5.75, 1.6] },
@@ -717,9 +766,12 @@ export const places = [
   {
     id: 'mildtutor',
     kind: 'project',
+    type: 'design',
     icon: 'book_star',
     title: 'MildTutor',
     tagline: 'Online course app, designed in Figma',
+    why:
+      'Most people take online courses on a phone, in short breaks, so a course app has to keep the next lesson within one tap. MildTutor is a solo design exercise in exactly that, with every screen designed for the phone first.',
     category: 'App UI design, solo project',
     status: null,
     at: { pos: [-2.15, 4.12] },
@@ -741,10 +793,14 @@ export const places = [
     // Written from a quick look at C:\XAMPP-8.5 (seven Laravel apps: composer.json, models, routes, git log).
     id: 'mrta-learning-center',
     kind: 'project',
+    type: 'client',
+    full: 'assets/projects/mrta-learning-center/full.webp', // full-page screenshot that scrolls on hover; sm/full.webp for cards
     icon: 'library',
     title: 'MRTA Learning Center',
     short: 'MRTA Learning Center',
     tagline: 'Seven Laravel apps behind one sign-in',
+    why:
+      'An organisation that runs learning, a library, bookings and news as separate systems makes staff and visitors sign in again for each one, and keeps their records apart. One sign-in across seven apps, with shared roles and permissions, ends that and gives one place to decide who can do what.',
     brief: [
       'My job at Bookdose: full-stack PHP developer across all seven Laravel apps, from the database to the screens people use.',
       'Built for the Mass Rapid Transit Authority of Thailand (MRTA): e-learning, an e-library, room and event booking and news, all behind one sign-in.',
@@ -787,9 +843,13 @@ export const places = [
     // Screenshots from C:\My Project\Rinrada-Dev-Portal\assets\shots (grill-home, -build, -kitchen, -admin).
     id: 'dark-grill',
     kind: 'project',
+    type: 'demo',
+    full: 'assets/projects/dark-grill/full.webp', // full-page screenshot that scrolls on hover; sm/full.webp for cards
     icon: 'building_store',
     title: 'Dark Grill',
     tagline: 'Restaurant ordering system, from the table to the kitchen',
+    why:
+      'Delivery apps take a commission on every order and keep the customer\'s details for themselves. Ordering through the restaurant\'s own website, table QR and kiosk keeps the margin and the customer list, and one kitchen screen for every channel stops orders going missing at rush hour.',
     // The first thing a reader sees on the home page: what I did, who it is for, and what came of it.
     brief: [
       'Designed and built on my own, end to end: the customer website, a self-order kiosk, ordering by QR at the table, the kitchen screen and the back office.',
@@ -829,6 +889,7 @@ export const places = [
           { en: 'Back-office overview', th: 'ภาพรวมหลังร้าน' },
         ][i],
       })),
+      loop: { src: 'assets/projects/dark-grill/loop.webm', poster: 'assets/projects/dark-grill/loop-poster.webp' },
     },
   },
   {
@@ -837,10 +898,14 @@ export const places = [
     // Not in the 3D town (no `at`): it shows on the home page only.
     id: 'horizon-hotel',
     kind: 'project',
+    type: 'demo',
+    full: 'assets/projects/horizon-hotel/full.webp', // full-page screenshot that scrolls on hover; sm/full.webp for cards
     icon: 'building_multiple',
     title: 'Horizon Hotel & Resort',
     short: 'Horizon Hotel',
     tagline: 'Hotel website with its own booking engine and back office',
+    why:
+      'Hotels pay online travel agencies a commission on every booking those sites bring in. A booking engine on the hotel\'s own website moves guests to booking direct, but only if it can sell the last room without ever selling it twice.',
     brief: [
       'Designed and built on my own, end to end: a hotel website in Thai and English, a booking engine from search to cancellation, and a back office for the front desk.',
       'Made for hotels and resorts that want direct bookings: guests book in four steps, and the hotel sees occupancy, rates and the room chart in one place.',
@@ -882,9 +947,13 @@ export const places = [
     // Not in the 3D town (no `at`): it shows on the home page only.
     id: 'learndeck',
     kind: 'project',
+    type: 'demo',
+    full: 'assets/projects/learndeck/full.webp', // full-page screenshot that scrolls on hover; sm/full.webp for cards
     icon: 'video',
     title: 'LearnDeck',
     tagline: 'Online video courses for Thai students, with tutors on hand',
+    why:
+      'Tutors who sell courses one by one in chat handle every sale by hand, and course marketplaces take a share of each sale and keep the student list. A site of their own removes both problems, and because students forget a video lesson they never practise, quizzes and spaced review are part of the classroom.',
     brief: [
       'Designed and built on my own, end to end: a Thai video-course website, a classroom that remembers where each student stopped, and a back office for sales, refunds and coupons.',
       'Made for tutors who sell courses one by one in chat: students watch free trial clips without signing up, buy a course themselves, and parents of students under 20 consent by email.',
@@ -925,9 +994,13 @@ export const places = [
     // Not in the 3D town (no `at`): it shows on the home page only.
     id: 'saeng-coffee',
     kind: 'project',
+    type: 'demo',
+    full: 'assets/projects/saeng-coffee/full.webp', // full-page screenshot that scrolls on hover; sm/full.webp for cards
     icon: 'food',
     title: 'SAENG COFFEE',
     tagline: 'Cafe website with a photo menu, live opening hours and a back office',
+    why:
+      'Customers check the menu, prices and opening hours on their phone before they leave home, and a PDF menu or an old social media post sends them somewhere else. A menu page the staff can update in seconds, with an open-now status, answers those questions where they are asked.',
     brief: [
       'Designed and built on my own, end to end: a cafe brand website with a photo menu, opening hours and ordering links, and a back office where the owner and staff keep it up to date.',
       'Made for cafe owners whose customers check the menu and hours before they leave home: no PDF menu, and the page says whether the cafe is open right now.',
@@ -968,9 +1041,13 @@ export const places = [
     // Not in the 3D town (no `at`): it shows on the home page only.
     id: 'hom-coffee',
     kind: 'project',
+    type: 'demo',
+    full: 'assets/projects/hom-coffee/full.webp', // full-page screenshot that scrolls on hover; sm/full.webp for cards
     icon: 'food',
     title: 'HOM COFFEE',
     tagline: 'Order-ahead website for a coffee roaster, in Thai and English',
+    why:
+      'At peak hours the queue at the counter is where a cafe loses customers who are short on time. Ordering ahead, with size, milk and sweetness chosen on the phone, means the drink is ready on arrival, and the price is always worked out on the server, so a changed cart cannot change what is paid.',
     brief: [
       'Designed and built on my own, end to end: the second cafe website on the same core as SAENG COFFEE, this time made for ordering ahead, in Thai and English.',
       'Made for cafes whose customers want their drink ready when they walk in: pick a drink, choose size, milk and sweetness, and see the total before paying.',

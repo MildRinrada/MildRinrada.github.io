@@ -1317,6 +1317,14 @@ body.fest-halloween .sky-night {
   margin-top: 10px;
 }
 
+/* why a business needs the system, read before the summary and the highlights */
+.p-why {
+  margin: 0;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
 .p-lead {
   margin-top: 18px;
   color: var(--ink-soft);
