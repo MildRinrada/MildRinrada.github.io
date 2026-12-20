@@ -128,7 +128,6 @@ function langButton() {
 }
 
 // The tools' own logos (assets/icons, fetched once with the design skill's icons.mjs; trademarks of their owners).
-// Tools whose logo is only their name written out (Go, PHP, Express, jQuery, SQLite, SQLAlchemy) show the name alone.
 const LOGOS = {
   'next.js': 'nextjs-icon', typescript: 'typescript-icon', 'tailwind css': 'tailwindcss-icon', gin: 'gin', fastapi: 'fastapi-icon',
   postgresql: 'postgresql', redis: 'redis', react: 'react', 'tanstack query': 'tanstack', python: 'python', websocket: 'websocket',
@@ -138,7 +137,7 @@ const LOGOS = {
   flask: 'flask', bootstrap: 'bootstrap', django: 'django-icon', celery: 'celery', zod: 'zod',
   'c#': 'c-sharp', 'asp.net core': 'dotnet', 'ef core': 'dotnet', prisma: 'prisma', openai: 'openai-icon', dialogflow: 'dialogflow',
   figma: 'figma', 'socket.io': 'socket.io', vercel: 'vercel-icon', git: 'git-icon', github: 'github-icon', xampp: 'xampp',
-  'adobe photoshop': 'adobe-photoshop', laravel: 'laravel', 'laravel sanctum': 'laravel', 'laravel reverb': 'laravel', vite: 'vite-icon',
+  'adobe photoshop': 'adobe-photoshop', php: 'php', go: 'go', laravel: 'laravel', 'laravel sanctum': 'laravel', 'laravel reverb': 'laravel', vite: 'vite-icon',
 };
 // "Next.js 16" → "Next.js", "SQLite, one per organisation" → "SQLite", "Socket.IO (realtime)" → "Socket.IO"
 const toolName = (x) => x.replace(/\s*\(.*?\)/g, '').replace(/,.*$/, '').replace(/\s*\+.*$/, '').replace(/\s+v?\d+(\.\d+)*$/, '').trim();
@@ -255,7 +254,7 @@ function shot(p, cls) {
   const i = viewable(p).indexOf(c);
   const btn = el(
     'button',
-    { class: cls, type: 'button', title: t('img.open'), onclick: () => openViewer(p, i) },
+    { class: cls, type: 'button', title: openLabel(p, c), 'aria-label': openLabel(p, c), onclick: () => openViewer(p, i) },
     el('img', { src: smallOf(c.src), alt: altOf(p, c), loading: 'lazy', decoding: 'async', width: 560, height: 350, onload: shown, onerror: shown }),
   );
   if (p.full) hoverScroll(btn, smallOf(p.full));
@@ -270,7 +269,7 @@ function hoverScroll(btn, src) {
   const measure = (img) => {
     const dist = Math.max(0, img.offsetHeight - btn.clientHeight);
     btn.style.setProperty('--scroll', `${-dist}px`);
-    btn.style.setProperty('--scroll-time', `${Math.min(14, Math.max(2, dist / 160)).toFixed(1)}s`);
+    btn.style.setProperty('--scroll-time', `${Math.min(8, Math.max(3, dist / 350)).toFixed(1)}s`);
   };
   const start = (e) => {
     if (reduced.matches || btn.classList.contains('is-loop')) return;
@@ -378,7 +377,7 @@ function gallery(p) {
   const pic = (m, cls, big) =>
     el(
       'button',
-      { class: `shot ${cls}`, type: 'button', title: t('img.open'), onclick: () => openViewer(p, all.indexOf(m)) },
+      { class: `shot ${cls}`, type: 'button', title: openLabel(p, m), 'aria-label': openLabel(p, m), onclick: () => openViewer(p, all.indexOf(m)) },
       el('img', {
         src: big ? m.src : smallOf(m.src),
         srcset: big ? srcsetOf(m.src) : null,
@@ -407,7 +406,13 @@ function altOf(p, m) {
   return n > 0 ? t('img.shotNOf', { n: n + 1, title: title(p) }) : t('img.shotOf', { title: title(p) });
 }
 
-// Why a business needs this kind of system (or, for coursework, the problem it explored): read before the features
+// The name of a picture's button: the project and which picture ("LearnDeck, screenshot 2")
+function openLabel(p, m) {
+  const n = viewable(p).filter((x) => !isVideo(x)).indexOf(m) + 1;
+  return t('img.openOf', { title: title(p), n: Math.max(1, n) });
+}
+
+// Why a business needs this kind of system (or, for coursework, the problem it explored): after what I built
 const whyOf = (p, cls) => tp(p, 'why') && el('p', { class: cls }, el('span', { class: 'why-label', text: t('section.why') }), ' ', tp(p, 'why'));
 
 // Client, Demo, Personal, Design or University, above the project's name
@@ -425,8 +430,8 @@ function feature(p, i) {
       'div',
       { class: 'feature-text' },
       el('header', { class: 'feature-head' }, el('p', { class: 'feature-eyebrow' }, el('span', { class: 'num', text: num(i) }), typeTag(p)), el('h3', { id: `${p.id}-title`, text: title(p) }), el('p', { class: 'tagline', text: tp(p, 'tagline') })),
-      whyOf(p, 'why why-feature'),
       brief.length ? el('ul', { class: 'bullets' }, brief.map((h) => el('li', { text: h }))) : null,
+      whyOf(p, 'why why-feature'),
       links(p),
       details(p),
     ),
@@ -775,11 +780,10 @@ function skills() {
                       {
                         class: 'chip chip-btn',
                         type: 'button',
-                        'aria-label': s.ids.length > 1 ? t('home.skills.filter', { skill: s.name, n: s.ids.length }) : t('home.skills.filter1', { skill: s.name }),
+                        'aria-label': t('home.skills.filter1', { skill: s.name }),
                         onclick: () => filterBySkill(s.name),
                       },
                       chipFace(s.name),
-                      el('span', { class: 'chip-n', 'aria-hidden': 'true', text: s.ids.length }),
                     ),
                   ),
                 ),
@@ -809,13 +813,6 @@ function contact() {
           el('p', { class: 'band-sub', text: t('home.contact.body') }),
           site.email && el('a', { class: 'email', href: `mailto:${site.email}`, text: site.email, onclick: () => track('contact/email') }),
           reachButtons({ copy: true }),
-        ),
-        el(
-          'a',
-          { class: 'town', href: 'town.html', onclick: () => track('town/enter') },
-          el('span', { class: 'town-title', text: t('home.town.title') }),
-          el('span', { class: 'town-body', text: t('home.town.body') }),
-          el('span', { class: 'town-go', text: `${t('home.town.button')} →` }),
         ),
       ),
     ),

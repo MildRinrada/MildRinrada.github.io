@@ -36,7 +36,7 @@ export const site = {
   // public on the site, so the number would be too.
   // The featured projects on the home page (index.html), in order, when the link names no role.
   // the three projects told in full on the home page; every other project is a small card below them
-  featured: ['dark-grill', 'learndeck', 'happy-paws-clinic'],
+  featured: ['dark-grill', 'learndeck', 'customer-service'],
   cv: {
     phone: '',
     school: "King Mongkut's Institute of Technology Ladkrabang",
@@ -96,8 +96,8 @@ export const site = {
     // come back by themselves once a project's `layers` name them. Hidden now: Git, n8n and OWASP ZAP (no project
     // lists them; they are in the Bookdose entry under Experience) and NestJS (only in MewBark AI, which is hidden).
     skillTiers: [
-      { label: 'At work (Bookdose)', items: ['PHP', 'Laravel', 'Python', 'MySQL', 'Tailwind CSS', 'Docker', 'Git', 'n8n', 'OWASP ZAP'] },
       { label: 'Often in my own projects', items: ['Next.js', 'TypeScript', 'React', 'Node.js', 'NestJS', 'Go', 'Gin', 'C#', 'ASP.NET Core', 'Django', 'FastAPI', 'Angular', 'PostgreSQL', 'Redis', 'Nginx'] },
+      { label: 'At work (Bookdose)', items: ['PHP', 'Laravel', 'Python', 'MySQL', 'Tailwind CSS', 'Docker', 'Git', 'n8n', 'OWASP ZAP'] },
     ],
   },
 
@@ -349,7 +349,7 @@ export const places = [
     period: 'Jul 2025 – Present',
     workMode: 'Hybrid',
     location: 'Pak Kret, Nonthaburi', // on the CV
-    cvStack: ['PHP', 'Python', 'Next.js', 'NestJS', 'Docker', 'n8n', 'OWASP ZAP'], // after the role on the CV
+    cvStack: ['Next.js', 'TypeScript', 'NestJS', 'Laravel', 'PHP', 'MySQL', 'Python', 'Docker', 'n8n', 'OWASP ZAP'], // after the role on the CV
     status: 'live', // a workplace in daily use, so its windows light up at night
     glow: 0.45, // the tower is mostly glass, so keep the night glow soft
     at: { pos: [0, -1.35] },
@@ -361,14 +361,14 @@ export const places = [
       'NK Digital Library for Matthayom Wat Nongkhaem School and the Thai Breastfeeding Center Foundation website: PHP backend and Bootstrap frontend, both live.',
       'Bookdose Customer Service: a customer service platform for many organisations, with web chat, LINE, email, Facebook and Instagram in one inbox.',
       'AI in Customer Service: each organisation connects its own LLM key. AI drafts replies that cite knowledge-base articles, suggests tags and priority, summarises and translates conversations, and runs a chatbot on web, LINE and email that hands the chat to a person when it can\'t answer.',
-      'Requirements analysis and feature design together with stakeholders.',
       'Quality and security as part of delivery, including security testing with OWASP ZAP.',
       'Workflow automation with n8n.',
     ],
     layers: [
-      { kind: 'frontend', items: ['Next.js', 'JavaScript', 'HTML', 'CSS'] },
-      { kind: 'backend', items: ['PHP', 'Python', 'Node.js', 'NestJS'] },
-      { kind: 'infra', items: ['n8n', 'OWASP ZAP'] },
+      { kind: 'frontend', items: ['Next.js', 'TypeScript', 'React', 'JavaScript', 'Tailwind CSS', 'Bootstrap', 'HTML', 'CSS'] },
+      { kind: 'backend', items: ['NestJS', 'Node.js', 'Laravel', 'PHP', 'Python', 'FastAPI'] },
+      { kind: 'data', items: ['MySQL'] },
+      { kind: 'infra', items: ['Docker', 'n8n', 'OWASP ZAP'] },
     ],
     links: { map: 'https://maps.app.goo.gl/SbG2STgVaaFLfuqV7' },
   },
@@ -799,12 +799,12 @@ export const places = [
     icon: 'library',
     title: 'MRTA Learning Center',
     short: 'MRTA Learning Center',
-    tagline: 'Seven Laravel apps behind one sign-in',
+    tagline: 'One sign-in across seven apps for a state transit agency, about 860 commits',
     why:
       'An organisation that runs learning, a library, bookings and news as separate systems makes staff and visitors sign in again for each one, and keeps their records apart. One sign-in across seven apps, with shared roles and permissions, ends that and gives one place to decide who can do what.',
     brief: [
-      'My job at Bookdose: full-stack PHP developer across all seven Laravel apps, from the database to the screens people use.',
       'Built for the Mass Rapid Transit Authority of Thailand (MRTA): e-learning, an e-library, room and event booking and news, all behind one sign-in.',
+      'My job at Bookdose: full-stack developer across all seven apps, from the database to the screens people use.',
       'About 860 of my commits since March 2026; the system is on staging now.',
     ],
     cv: 'A learning centre platform for the MRTA: seven Laravel 13 apps (portal, e-learning, e-library, booking, knowledge centre, news) behind one sign-in, with two-factor authentication, role-based permissions and a threat monitor.',

@@ -1228,7 +1228,7 @@ html[lang='th'] .town-block h3 {
 
 .contact-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 40px 64px;
   align-items: start;
 }
